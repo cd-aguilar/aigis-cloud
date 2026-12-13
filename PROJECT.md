@@ -60,6 +60,12 @@ Ver `docs/architecture/` para diagramas si se agregan a futuro.
   build`, nunca push directo a `main`. Sitio sigue 100% estático, sin SSR nuevo. **Fuera del
   MVP del proyecto** (que es solo LinkedIn) — ver
   `docs/ADR/0004-blog-automation-insforge-gitops.md`.
+- **Fuentes alojadas en el propio sitio con `@fontsource/inter` y `@fontsource/jetbrains-mono`**
+  (2026-12-13). Antes Inter y JetBrains Mono se cargaban desde Google Fonts, y cada visita le
+  mandaba la IP del visitante a Google. Los paquetes solo aportan CSS y archivos woff2/woff,
+  sin código en runtime: se importan en `Base.astro` solo los pesos usados (Inter 400–800,
+  JetBrains Mono 400–500) y solo el subset latin, y Astro los empaqueta en `/_astro/`. Con
+  esto la CSP ya no necesita `fonts.googleapis.com` ni `fonts.gstatic.com`.
 - Ver `docs/ADR/` para decisiones mayores futuras.
 
 ## Restricciones
