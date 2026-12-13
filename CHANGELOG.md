@@ -1,6 +1,19 @@
 # Changelog
 
 ## [Unreleased]
+- **Privacidad y seguridad del sitio (2026-12-13).** Inter y JetBrains Mono pasan a alojarse en el
+  propio sitio con `@fontsource` (solo los pesos usados y el subset latin): las visitas ya no le
+  mandan la IP a Google. El widget de ElevenLabs se reemplaza por un botón propio ("Ask my AI about
+  my work", con aviso de que ElevenLabs procesa voz y texto) que inyecta el script y el elemento
+  recién al hacer clic; antes de eso la página no hace requests a terceros. La CSP pasa a la
+  implementación nativa de Astro (`security.csp`): `<meta>` por página con hashes SHA-256,
+  `script-src` sin `'unsafe-inline'` y limitado a
+  `https://unpkg.com/@elevenlabs/convai-widget-embed@0.26.0/`, **aplicada en modo bloqueo**;
+  `frame-ancestors` queda como cabecera en `public/_headers`. Verificado en Chrome con
+  `npm run preview`: cero violaciones en 7 páginas y con el widget cargado, y bloqueo comprobado
+  de scripts inline y de otros paquetes de unpkg. README.md y SECURITY.md usan
+  `cda.admin@aigis-cloud.com` en lugar del Gmail personal. `/contact` muestra un aviso de
+  privacidad (InsForge, US, borrado a los 12 meses).
 - package-lock.json sincronizado tras la migración a Tailwind 4 (2026-12-13):
   `npm ci` fallaba por el lockfile desactualizado.
 - **docs: actualizar TODO y PRODUCT al estado real (2026-12-13).** TODO.md: la tarea post-merge

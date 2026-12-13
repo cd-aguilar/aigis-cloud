@@ -1,6 +1,15 @@
 # TODO
 
 ## Pendiente
+- [ ] **El CI falla por `npm audit --audit-level=high`** (detectado el 2026-12-13, ya estaba en
+      `chore/hosting-cloudflare`): 9 vulnerabilidades, 4 altas en `ws` (vía wrangler/miniflare/
+      `@cloudflare/vite-plugin`, solo herramientas de build/dev) y 5 moderadas en `css-what` (vía
+      `svgo` de Astro). `npm audit fix` resuelve `ws` sin cambios mayores; `css-what` no tiene fix
+      sin bajar Astro. Decidir: actualizar, o un `overrides` documentado en SECURITY.md (que hoy
+      todavía dice "0 vulnerabilidades" y menciona `@astrojs/vercel`).
+- [ ] InsForge devuelve 503 "No backend services available for app: i8w4sqcw" (2026-12-13):
+      el formulario de contacto no guarda envíos. Revisar si el proyecto está pausado y
+      reactivarlo; después repetir la prueba de `/contact` de punta a punta.
 - [ ] Mergear la rama `chore/hosting-cloudflare` a `main` (main sigue en el merge del PR #8)
       y pasar ADR-0007 de "Propuesta" a "Aceptada".
 - [ ] Cutover de hosting a Cloudflare Workers (ADR-0007), en este orden:
@@ -11,11 +20,11 @@
   5. [ ] `wrangler secret put INSFORGE_SERVICE_KEY` y probar `/contact` de punta a punta.
   6. [ ] Borrar el proyecto de Vercel y revocar sus tokens.
 - [ ] Revisar los install scripts bloqueados de `esbuild` y `workerd`
-      (`npm install-scripts ls`) por si `npm run preview` o `npm run deploy` los necesitan.
+      (`npm install-scripts ls`). `npm run build` y `npm run preview` funcionan sin ellos
+      (verificado el 2026-12-13); falta probar `npm run deploy`.
 - [ ] Actualizar PROJECT.md: la nota del 2026-11-15 y la sección de hosting dual todavía
       hablan de Vercel.
 - [ ] Clave de InsForge solo-INSERT para `/api/contact`.
-- [ ] Pasar la CSP de `Report-Only` a enforce (ver SECURITY.md).
 - [ ] Si se repone la demo de agent-orchestrator-soc, hostearla fuera de la notebook (no
       volver al Cloudflare Tunnel contra localhost) y recién ahí reponer el campo `demo`.
 - [ ] Case study de `blue-team-detection-lab` — el repo en GitHub está vacío (sin README,
@@ -37,6 +46,12 @@
 - [ ]
 
 ## Finalizado
+- [x] Endurecimiento de privacidad y seguridad (2026-12-13, rama `fix/privacy-hardening`):
+      fuentes alojadas en el sitio (`@fontsource`, sin Google Fonts), widget de ElevenLabs
+      cargado solo al hacer clic, CSP nativa de Astro con hashes y aplicada en modo bloqueo
+      (`script-src` sin `'unsafe-inline'` y limitado a la ruta exacta del widget en unpkg), y
+      aviso de privacidad con retención de 12 meses en `/contact`.
+- [x] Pasar la CSP de `Report-Only` a enforce (2026-12-13, ver SECURITY.md).
 - [x] `package-lock.json` sincronizado con `npm install` y commiteado (2026-12-13): `npm ci`
       fallaba por el lockfile desactualizado tras Tailwind 4.
 - [x] Tailwind CSS 3 → 4 (ADR-0006), mergeado en PR #8.
