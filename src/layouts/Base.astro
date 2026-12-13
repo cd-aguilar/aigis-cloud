@@ -1,6 +1,7 @@
 ---
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import AiAssistant from '../components/AiAssistant.astro';
 // Self-hosted fonts (latin subset only): no request to Google on page load.
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
@@ -44,23 +45,8 @@ const {
     </main>
     <Footer />
 
-    <!-- AI portfolio avatar (ElevenLabs Conversational AI) -->
-    <elevenlabs-convai
-      agent-id="agent_7101kybcxmefe3d935w7c5e905b1"
-      avatar-image-url="https://avatars.githubusercontent.com/u/111643900?v=4"
-      action-text="Ask my AI about my work"
-      start-call-text="Start conversation"
-      end-call-text="End conversation"
-      variant="compact"
-    ></elevenlabs-convai>
-    <!-- Versión fijada + SRI: al actualizar, recalcular el hash (ver SECURITY.md). -->
-    <script
-      src="https://unpkg.com/@elevenlabs/convai-widget-embed@0.26.0/dist/index.js"
-      integrity="sha384-SZWFXwOYRx3DtS4HbaWJ4a0LmzpJAaFe88e91ttsjTo+pCR5In7PSFDWHIz4gszm"
-      crossorigin="anonymous"
-      async
-      type="text/javascript"
-    ></script>
+    <!-- AI portfolio avatar (ElevenLabs Conversational AI), loaded only on click -->
+    <AiAssistant />
     <script>
       const observer = new IntersectionObserver(
         (entries) => {

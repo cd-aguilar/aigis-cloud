@@ -1,0 +1,66 @@
+---
+// On-demand loader for the ElevenLabs Conversational AI widget.
+// Nothing from ElevenLabs (or unpkg) is requested until the visitor clicks the button:
+// the script and the <elevenlabs-convai> element are injected on click.
+// Pinned version + SRI: when upgrading, recompute the hash (see SECURITY.md).
+const WIDGET_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.26.0/dist/index.js';
+const WIDGET_SRI = 'sha384-SZWFXwOYRx3DtS4HbaWJ4a0LmzpJAaFe88e91ttsjTo+pCR5In7PSFDWHIz4gszm';
+const AGENT_ID = 'agent_7101kybcxmefe3d935w7c5e905b1';
+---
+<div
+  id="ai-assistant"
+  class="fixed bottom-4 right-4 z-40 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-1.5 rounded-lg border border-white/10 bg-ink/90 p-3 backdrop-blur-sm"
+  data-src={WIDGET_SRC}
+  data-sri={WIDGET_SRI}
+  data-agent-id={AGENT_ID}
+>
+  <button
+    id="ai-assistant-launch"
+    type="button"
+    class="btn-secondary px-4 py-2 motion-reduce:transition-none"
+  >
+    Ask my AI about my work
+  </button>
+  <p class="text-xs text-slate-500">Voice and text are processed by ElevenLabs.</p>
+  <p id="ai-assistant-status" class="text-xs text-slate-400" role="status"></p>
+</div>
+
+<script>
+  const root = document.getElementById('ai-assistant');
+  const launch = document.getElementById('ai-assistant-launch') as HTMLButtonElement | null;
+  const status = document.getElementById('ai-assistant-status');
+
+  launch?.addEventListener('click', () => {
+    if (!root || !status) return;
+    const { src, sri, agentId } = root.dataset;
+    if (!src || !sri || !agentId) return;
+
+    launch.disabled = true;
+    status.textContent = 'Loading assistant…';
+
+    const widget = document.createElement('elevenlabs-convai');
+    widget.setAttribute('agent-id', agentId);
+    widget.setAttribute('avatar-image-url', 'https://avatars.githubusercontent.com/u/111643900?v=4');
+    widget.setAttribute('action-text', 'Ask my AI about my work');
+    widget.setAttribute('start-call-text', 'Start conversation');
+    widget.setAttribute('end-call-text', 'End conversation');
+    widget.setAttribute('variant', 'compact');
+
+    const script = document.createElement('script');
+    script.src = src;
+    script.integrity = sri;
+    script.crossOrigin = 'anonymous';
+    script.async = true;
+    script.addEventListener('load', () => {
+      // The widget renders its own launcher in the same corner: hand over to it.
+      root.remove();
+    });
+    script.addEventListener('error', () => {
+      widget.remove();
+      launch.disabled = false;
+      status.textContent = 'The assistant could not be loaded. Please try again later.';
+    });
+
+    document.body.append(widget, script);
+  });
+</script>
