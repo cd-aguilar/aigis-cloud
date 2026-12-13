@@ -22,11 +22,29 @@ para npm y GitHub Actions.
   con `Retry-After`.
 - El endpoint usa la Service Key de InsForge, que tiene más permisos que los necesarios.
   Pendiente: reemplazarla por una clave limitada a `INSERT` en `contact_submissions`.
-- Headers de seguridad en `public/_headers`. La CSP está en `Report-Only`; pasarla a
-  `Content-Security-Policy` después de revisar la consola del navegador en producción.
-- El widget de ElevenLabs se carga desde unpkg con versión fija y SRI. Para actualizarlo:
-  `npm pack @elevenlabs/convai-widget-embed@<versión>`, extraer `dist/index.js` y calcular
-  `openssl dgst -sha384 -binary dist/index.js | openssl base64 -A`.
+- **CSP aplicada (modo bloqueo) desde 2026-12-13.** La genera Astro (`security.csp` en
+  `astro.config.mjs`) como `<meta http-equiv="content-security-policy">` en cada página:
+  - `script-src`: `'self'`, la ruta exacta del widget
+    (`https://unpkg.com/@elevenlabs/convai-widget-embed@0.26.0/`) y los hashes SHA-256 de cada
+    script que Astro empaqueta o inlinea. **Sin `'unsafe-inline'`.**
+  - `style-src` mantiene `'unsafe-inline'`: el widget inyecta estilos inline, y Shiki también los
+    usaría si un post del blog tuviera bloques de código. Con `'unsafe-inline'` Astro no emite
+    hashes de estilos (si los emitiera, el navegador ignoraría `'unsafe-inline'`).
+  - Un `<meta>` no puede declarar `frame-ancestors`, así que esa directiva sola se envía como
+    cabecera `Content-Security-Policy` en `public/_headers` (junto con `X-Frame-Options: DENY`).
+  - Verificado con `npm run preview` en Chrome: home, `/contact`, `/portfolio`, `/blog`,
+    `/resume`, `/services`, `/certifications` y el widget cargado tras el clic, con cero
+    violaciones; y un script inline inyectado o un script de otro paquete de unpkg quedan
+    bloqueados. No probado: una llamada de voz completa con el widget.
+  - Limitaciones de la CSP de Astro: no admite `<ClientRouter />` (no se usa) y la política
+    no existe en `astro dev`; probar cambios con `npm run build` + `npm run preview`.
+- El widget de ElevenLabs **no se carga hasta que el visitante hace clic** en "Ask my AI about my
+  work" (`src/components/AiAssistant.astro`): antes de eso la página no hace ningún request a
+  unpkg ni a ElevenLabs. Se inyecta con versión fija y SRI. Para actualizarlo:
+  `npm pack @elevenlabs/convai-widget-embed@<versión>`, extraer `dist/index.js`, calcular
+  `openssl dgst -sha384 -binary dist/index.js | openssl base64 -A`, y cambiar versión y hash
+  en `AiAssistant.astro` **y** la ruta de `script-src` en `astro.config.mjs`.
+- Fuentes alojadas en el propio sitio (`@fontsource`): ningún request a Google Fonts.
 
 ## Reportar una vulnerabilidad
 Abrir un issue privado o contactar a cdario.a@gmail.com. No publicar detalles de

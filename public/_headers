@@ -7,7 +7,10 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), geolocation=(), payment=(), usb=(), microphone=(self)
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://avatars.githubusercontent.com; connect-src 'self' https://*.elevenlabs.io wss://*.elevenlabs.io https://*.livekit.cloud wss://*.livekit.cloud; media-src 'self' blob: data:; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  # The full document policy (script-src with hashes, no 'unsafe-inline') is emitted by Astro
+  # as a <meta> tag in each page: see security.csp in astro.config.mjs. A <meta> policy cannot
+  # set frame-ancestors, so that one directive is sent as a header.
+  Content-Security-Policy: frame-ancestors 'none'
 
 /api/*
   Cache-Control: no-store
