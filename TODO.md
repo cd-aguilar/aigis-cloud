@@ -10,8 +10,6 @@
   4. [ ] Desplegar el Worker y apuntarle el dominio.
   5. [ ] `wrangler secret put INSFORGE_SERVICE_KEY` y probar `/contact` de punta a punta.
   6. [ ] Borrar el proyecto de Vercel y revocar sus tokens.
-- [ ] Commitear `package-lock.json`: quedó sincronizado con `npm install` el 2026-12-13
-      (`npm ci` fallaba por el lockfile desactualizado tras Tailwind 4).
 - [ ] Revisar los install scripts bloqueados de `esbuild` y `workerd`
       (`npm install-scripts ls`) por si `npm run preview` o `npm run deploy` los necesitan.
 - [ ] Actualizar PROJECT.md: la nota del 2026-11-15 y la sección de hosting dual todavía
@@ -39,6 +37,8 @@
 - [ ]
 
 ## Finalizado
+- [x] `package-lock.json` sincronizado con `npm install` y commiteado (2026-12-13): `npm ci`
+      fallaba por el lockfile desactualizado tras Tailwind 4.
 - [x] Tailwind CSS 3 → 4 (ADR-0006), mergeado en PR #8.
 - [x] Build local verificado el 2026-12-13 (14 páginas, sin errores).
 - [x] Rate limiting de `/api/contact` en el Worker: binding `CONTACT_RATE_LIMITER`, 5 envíos

@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+- package-lock.json sincronizado tras la migración a Tailwind 4 (2026-12-13):
+  `npm ci` fallaba por el lockfile desactualizado.
 - **docs: actualizar TODO y PRODUCT al estado real (2026-12-13).** TODO.md: la tarea post-merge
   de ADR-0005 (Vercel) se reemplaza por el cutover de ADR-0007 en 6 pasos; nuevas tareas
   (mergear `chore/hosting-cloudflare` y aceptar ADR-0007, commitear `package-lock.json`, revisar
