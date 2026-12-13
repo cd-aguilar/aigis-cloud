@@ -51,8 +51,9 @@ Ver `docs/architecture/` para diagramas si se agregan a futuro.
   soporta eso nativamente.
 - **Retención de los envíos del formulario: 12 meses** (2026-12-13). `/contact` avisa debajo
   del botón que nombre, email y mensaje se guardan en InsForge (región US) solo para responder,
-  y se borran a los 12 meses. Hoy el borrado no está automatizado: es parte de la fase 2 del
-  digest (ADR-0003), ver TODO.md. Hasta entonces el compromiso público obliga a borrarlos a mano.
+  y se conservan hasta 12 meses ("keep them for up to 12 months"). Hoy el borrado no está
+  automatizado: es una tarea pendiente de la fase 2 del digest (ADR-0003), ver TODO.md. Hasta
+  entonces, los envíos con más de 12 meses hay que borrarlos a mano para cumplir el aviso.
 - **Secrets del proyecto gestionados en Infisical** (fuente de verdad). Cloudflare Workers
   no lee Infisical directamente: cada secret (ej. `INSFORGE_SERVICE_KEY`) se replica a mano
   como Cloudflare Secret (Workers & Pages → Settings → Variables and secrets) y en

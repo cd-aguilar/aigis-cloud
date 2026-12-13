@@ -13,7 +13,7 @@
   `npm run preview`: cero violaciones en 7 páginas y con el widget cargado, y bloqueo comprobado
   de scripts inline y de otros paquetes de unpkg. README.md y SECURITY.md usan
   `cda.admin@aigis-cloud.com` en lugar del Gmail personal. `/contact` muestra un aviso de
-  privacidad (InsForge, US, borrado a los 12 meses).
+  privacidad (InsForge, US, se conservan hasta 12 meses).
 - package-lock.json sincronizado tras la migración a Tailwind 4 (2026-12-13):
   `npm ci` fallaba por el lockfile desactualizado.
 - **docs: actualizar TODO y PRODUCT al estado real (2026-12-13).** TODO.md: la tarea post-merge
