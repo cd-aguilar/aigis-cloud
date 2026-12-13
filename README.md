@@ -56,4 +56,4 @@ Connected to Vercel. Every push to `main` deploys automatically. Domain `aigis-c
 ## Connect
 
 - LinkedIn: [in/cesar-dario-aguilar-ai](https://www.linkedin.com/in/cesar-dario-aguilar-ai)
-- Email: cdario.a@gmail.com
+- Email: cda.admin@aigis-cloud.com

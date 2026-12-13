@@ -47,5 +47,5 @@ para npm y GitHub Actions.
 - Fuentes alojadas en el propio sitio (`@fontsource`): ningún request a Google Fonts.
 
 ## Reportar una vulnerabilidad
-Abrir un issue privado o contactar a cdario.a@gmail.com. No publicar detalles de
+Abrir un issue privado o contactar a cda.admin@aigis-cloud.com. No publicar detalles de
 explotación en issues públicos.

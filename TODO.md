@@ -22,8 +22,6 @@
       sin código), así que no se pudo escribir un case study grounded como el de los otros
       tres. Falta cargar contenido real al repo, o pasarme el material como con
       agent-orchestrator-soc.
-- [ ] Unificar `cdario.a@gmail.com` → `cda.admin@aigis-cloud.com` en README.md/SECURITY.md
-      si corresponde (quedó pendiente de confirmar)
 - [ ] Reemplazar bio/copy genérico de las páginas con contenido definitivo
 - [ ] Autorizar conector de GitHub (OAuth) para sincronizar proyectos automáticamente
 - [ ] Digest diario de `contact_submissions` (fase 2 de ADR-0003) — falta: elegir servicio
@@ -81,8 +79,9 @@
       de fin de "Radiation Safety Officer" corregida a ene 2023 (ya no se superpone con el
       rol actual)
 - [x] Email de contacto unificado a `cda.admin@aigis-cloud.com` en `/contact` (coincide
-      con el CV; README.md/SECURITY.md siguen con `cdario.a@gmail.com`, sin tocar por
-      ahora — avisar si también hay que unificarlos)
+      con el CV).
+- [x] Correo personal fuera del repo público (2026-12-13): README.md y SECURITY.md pasan a
+      `cda.admin@aigis-cloud.com`; ya no queda ninguna aparición del Gmail en los archivos.
 - [x] Template de proyecto instalado (.claude/, CI, docs de contexto)
 - [x] Stack elegido: Astro + Tailwind CSS, estático
 - [x] Scaffold del sitio (9 páginas) con content collections para proyectos y blog
