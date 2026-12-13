@@ -49,6 +49,10 @@ Ver `docs/architecture/` para diagramas si se agregan a futuro.
   SSR del sitio — ver `docs/ADR/0003-insforge-contact-form.md`. Elegido sobre Formspree
   porque `PRODUCT.md` exige digest diario (no un email por submission), y Formspree no
   soporta eso nativamente.
+- **Retención de los envíos del formulario: 12 meses** (2026-12-13). `/contact` avisa debajo
+  del botón que nombre, email y mensaje se guardan en InsForge (región US) solo para responder,
+  y se borran a los 12 meses. Hoy el borrado no está automatizado: es parte de la fase 2 del
+  digest (ADR-0003), ver TODO.md. Hasta entonces el compromiso público obliga a borrarlos a mano.
 - **Secrets del proyecto gestionados en Infisical** (fuente de verdad). Cloudflare Workers
   no lee Infisical directamente: cada secret (ej. `INSFORGE_SERVICE_KEY`) se replica a mano
   como Cloudflare Secret (Workers & Pages → Settings → Variables and secrets) y en

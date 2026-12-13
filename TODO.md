@@ -27,6 +27,8 @@
 - [ ] Digest diario de `contact_submissions` (fase 2 de ADR-0003) — falta: elegir servicio
       de envío de email (candidato: Resend), y un Cron Trigger de Cloudflare Workers que junte los envíos con `digested_at is null`, mande el digest, y marque
       `digested_at`. Sin esto, los envíos quedan guardados pero nadie los lee todavía.
+  - [ ] Borrado automático de `contact_submissions` con más de 12 meses (es lo que promete el
+        aviso de privacidad de `/contact`; mismo Cron Trigger del digest).
 - [ ] Agregar foto/logo propio (reemplazar favicon genérico en `public/`)
 - [ ] Primeros writeups de HTB en `src/content/blog`
 - [ ] Revisar copy de `/services` cuando arranque la consultora
