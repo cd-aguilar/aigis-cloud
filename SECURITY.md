@@ -5,13 +5,26 @@ revisadas, CI ejecuta análisis estático si corresponde.
 
 ## Estado de dependencias (npm audit)
 
-`npm audit` reporta **0 vulnerabilidades** desde la migración a Astro 7 + `@astrojs/vercel`
-(2026-11-15, ver `docs/ADR/0007-hosting-cloudflare-workers.md`). El CI falla si aparece alguna de
-severidad alta o crítica (`npm audit --audit-level=high`) y Dependabot abre PRs semanales
-para npm y GitHub Actions.
+Estado al 2026-12-13, después de `npm audit fix` (sin `--force`): **0 altas o críticas,
+5 moderadas aceptadas.** `npm audit --audit-level=high` pasa, que es lo que exige el CI.
+Dependabot abre PRs semanales para npm y GitHub Actions.
 
-`package.json` tiene un `overrides` de `path-to-regexp` a 6.3.0 (ReDoS en la versión que fija
-`@vercel/routing-utils`, usada solo en build). Quitarlo cuando el adapter la actualice.
+- **`ws` (alta, GHSA-37g9-w4hg-h9qr, DoS por respuestas pong sin límite): resuelta.** Venía por
+  `wrangler`, `miniflare` y `@cloudflare/vite-plugin` (herramientas de build/dev). `npm audit fix`
+  la subió a 8.23.1 actualizando esas herramientas dentro de sus rangos (wrangler 4.173,
+  `@cloudflare/vite-plugin` 1.72, y de paso Astro 7.5.1 y `@astrojs/cloudflare` 14.4.11).
+- **`css-what` 7.0.0 (5 moderadas: GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942,
+  GHSA-9j36-46c5-8qff): aceptadas.** La cadena es `astro` → `svgo` → `css-select` →
+  `css-what`, y se usa solo en el build para optimizar SVG. No llega al Worker ni al
+  navegador (verificado: nada de `svgo`/`css-what` en `dist/`), y en el build solo procesa SVG
+  propios del repo, no entrada de usuarios. El único "fix" que ofrece npm es
+  `npm audit fix --force`, que bajaría Astro a 5.x: peor que el riesgo. Revisar cuando `svgo`
+  publique una versión con `css-what` corregido.
+
+`package.json` tiene un `overrides` de `path-to-regexp` a 6.3.0. Se agregó por la versión con
+ReDoS que fijaba `@vercel/routing-utils` (ADR-0005); Vercel ya no está en el árbol y hoy el
+override aplica a la copia que trae `wrangler` (solo build/dev). Evaluar quitarlo verificando
+que `npm audit` siga limpio sin él.
 
 ## Superficie expuesta
 

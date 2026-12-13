@@ -1,6 +1,11 @@
 # Changelog
 
 ## [Unreleased]
+- **`npm audit fix` (2026-12-13).** Resuelve las 4 vulnerabilidades altas de `ws` (herramientas
+  de build/dev de Cloudflare) actualizando el árbol dentro de los rangos de `package.json`:
+  wrangler 4.173, `@cloudflare/vite-plugin` 1.72, Astro 7.5.1, `@astrojs/cloudflare` 14.4.11.
+  `npm audit --audit-level=high` vuelve a pasar; quedan 5 moderadas de `css-what` (solo build),
+  aceptadas y documentadas en SECURITY.md. Build, preview y CSP verificados de nuevo.
 - **Privacidad y seguridad del sitio (2026-12-13).** Inter y JetBrains Mono pasan a alojarse en el
   propio sitio con `@fontsource` (solo los pesos usados y el subset latin): las visitas ya no le
   mandan la IP a Google. El widget de ElevenLabs se reemplaza por un botón propio ("Ask my AI about

@@ -1,12 +1,6 @@
 # TODO
 
 ## Pendiente
-- [ ] **El CI falla por `npm audit --audit-level=high`** (detectado el 2026-12-13, ya estaba en
-      `chore/hosting-cloudflare`): 9 vulnerabilidades, 4 altas en `ws` (vía wrangler/miniflare/
-      `@cloudflare/vite-plugin`, solo herramientas de build/dev) y 5 moderadas en `css-what` (vía
-      `svgo` de Astro). `npm audit fix` resuelve `ws` sin cambios mayores; `css-what` no tiene fix
-      sin bajar Astro. Decidir: actualizar, o un `overrides` documentado en SECURITY.md (que hoy
-      todavía dice "0 vulnerabilidades" y menciona `@astrojs/vercel`).
 - [ ] InsForge devuelve 503 "No backend services available for app: i8w4sqcw" (2026-12-13):
       el formulario de contacto no guarda envíos. Revisar si el proyecto está pausado y
       reactivarlo; después repetir la prueba de `/contact` de punta a punta.
@@ -19,6 +13,8 @@
   4. [ ] Desplegar el Worker y apuntarle el dominio.
   5. [ ] `wrangler secret put INSFORGE_SERVICE_KEY` y probar `/contact` de punta a punta.
   6. [ ] Borrar el proyecto de Vercel y revocar sus tokens.
+- [ ] Revisar `css-what` (5 moderadas, vía `astro` → `svgo`) cuando `svgo` lo actualice, y si
+      el `overrides` de `path-to-regexp` sigue haciendo falta (ver SECURITY.md).
 - [ ] Revisar los install scripts bloqueados de `esbuild` y `workerd`
       (`npm install-scripts ls`). `npm run build` y `npm run preview` funcionan sin ellos
       (verificado el 2026-12-13); falta probar `npm run deploy`.
@@ -46,6 +42,8 @@
 - [ ]
 
 ## Finalizado
+- [x] `npm audit --audit-level=high` vuelve a pasar (2026-12-13): `npm audit fix` resolvió las 4
+      altas de `ws`; quedan 5 moderadas de `css-what` (solo build), aceptadas en SECURITY.md.
 - [x] Endurecimiento de privacidad y seguridad (2026-12-13, rama `fix/privacy-hardening`):
       fuentes alojadas en el sitio (`@fontsource`, sin Google Fonts), widget de ElevenLabs
       cargado solo al hacer clic, CSP nativa de Astro con hashes y aplicada en modo bloqueo
