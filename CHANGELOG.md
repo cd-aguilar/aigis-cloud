@@ -1,6 +1,15 @@
 # Changelog
 
 ## [Unreleased]
+- **docs: actualizar TODO y PRODUCT al estado real (2026-12-13).** TODO.md: la tarea post-merge
+  de ADR-0005 (Vercel) se reemplaza por el cutover de ADR-0007 en 6 pasos; nuevas tareas
+  (mergear `chore/hosting-cloudflare` y aceptar ADR-0007, commitear `package-lock.json`, revisar
+  install scripts de esbuild/workerd, actualizar PROJECT.md); el rate limit de `/api/contact`
+  pasa a Finalizado (binding del Worker) y el digest usa Cron Trigger de Cloudflare. PRODUCT.md:
+  stack real (Astro 7 + Tailwind 4, un endpoint on-demand en Workers, InsForge, Node >= 22),
+  formulario live desde 2026-08-01, los 5 proyectos publicados, CV existente, páginas Lab
+  retiradas, y posicionamiento alineado al hero ("AI Engineer for secure, evidence-driven
+  systems").
 - **Hosting a Cloudflare Workers (2026-11-15, ADR-0007).** Reemplaza a ADR-0005 del mismo día: el
   plan Hobby de Vercel no admite uso comercial y el sitio promociona servicios de consultoría.
   Sobre Astro 7 el adapter actual (`@astrojs/cloudflare@14.4.8`) da 0 vulnerabilidades, así que el

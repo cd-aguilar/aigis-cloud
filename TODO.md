@@ -1,10 +1,22 @@
 # TODO
 
 ## Pendiente
-- [ ] Post-merge de ADR-0005: cargar `INSFORGE_BASE_URL` / `INSFORGE_SERVICE_KEY` en Vercel,
-      fijar Node 22 en el proyecto, desconectar Cloudflare Workers Builds y borrar el Worker.
-- [ ] Revisar visualmente el preview de Tailwind 4 (ADR-0006) y mergear si no hay regresiones.
-- [ ] Rate limit en Vercel Firewall para `/api/contact` y clave de InsForge solo-INSERT.
+- [ ] Mergear la rama `chore/hosting-cloudflare` a `main` (main sigue en el merge del PR #8)
+      y pasar ADR-0007 de "Propuesta" a "Aceptada".
+- [ ] Cutover de hosting a Cloudflare Workers (ADR-0007), en este orden:
+  1. [ ] Agregar el dominio a Cloudflare e importar la zona actual de Hostinger (MX incluidos).
+  2. [ ] Cambiar los nameservers en Hostinger.
+  3. [ ] Verificar sitio y correo.
+  4. [ ] Desplegar el Worker y apuntarle el dominio.
+  5. [ ] `wrangler secret put INSFORGE_SERVICE_KEY` y probar `/contact` de punta a punta.
+  6. [ ] Borrar el proyecto de Vercel y revocar sus tokens.
+- [ ] Commitear `package-lock.json`: quedó sincronizado con `npm install` el 2026-12-13
+      (`npm ci` fallaba por el lockfile desactualizado tras Tailwind 4).
+- [ ] Revisar los install scripts bloqueados de `esbuild` y `workerd`
+      (`npm install-scripts ls`) por si `npm run preview` o `npm run deploy` los necesitan.
+- [ ] Actualizar PROJECT.md: la nota del 2026-11-15 y la sección de hosting dual todavía
+      hablan de Vercel.
+- [ ] Clave de InsForge solo-INSERT para `/api/contact`.
 - [ ] Pasar la CSP de `Report-Only` a enforce (ver SECURITY.md).
 - [ ] Si se repone la demo de agent-orchestrator-soc, hostearla fuera de la notebook (no
       volver al Cloudflare Tunnel contra localhost) y recién ahí reponer el campo `demo`.
@@ -17,7 +29,7 @@
 - [ ] Reemplazar bio/copy genérico de las páginas con contenido definitivo
 - [ ] Autorizar conector de GitHub (OAuth) para sincronizar proyectos automáticamente
 - [ ] Digest diario de `contact_submissions` (fase 2 de ADR-0003) — falta: elegir servicio
-      de envío de email (candidato: Resend), y un Vercel Cron que junte los envíos con `digested_at is null`, mande el digest, y marque
+      de envío de email (candidato: Resend), y un Cron Trigger de Cloudflare Workers que junte los envíos con `digested_at is null`, mande el digest, y marque
       `digested_at`. Sin esto, los envíos quedan guardados pero nadie los lee todavía.
 - [ ] Agregar foto/logo propio (reemplazar favicon genérico en `public/`)
 - [ ] Primeros writeups de HTB en `src/content/blog`
@@ -27,6 +39,10 @@
 - [ ]
 
 ## Finalizado
+- [x] Tailwind CSS 3 → 4 (ADR-0006), mergeado en PR #8.
+- [x] Build local verificado el 2026-12-13 (14 páginas, sin errores).
+- [x] Rate limiting de `/api/contact` en el Worker: binding `CONTACT_RATE_LIMITER`, 5 envíos
+      por minuto y por IP (ADR-0007).
 - [x] Retiradas del sitio las páginas "AI Lab" y "Blue Team Lab" (`/ai-lab`, `/blue-team-lab`)
       — eran contenido genérico/placeholder sin writeups reales, y no encajaban con el
       reposicionamiento a "AI & Cloud Security Engineer". Se borraron ambas páginas, sus

@@ -18,15 +18,19 @@ launches (see Roadmap in PROJECT.md). Do not design for this audience as a curre
 ## Product Purpose
 
 Personal brand and portfolio site for César Darío Aguilar. Showcases projects, a technical
-blog, Blue Team/HTB labs, certifications, CV, and contact. Success means a recruiter or
-hiring manager judges the work credible and takes a next step (contact, interview, follow).
+blog (planned HTB/Blue Team writeups), certifications, CV, and contact. Success means a
+recruiter or hiring manager judges the work credible and takes a next step (contact,
+interview, follow).
 
 ## Positioning
 
-AI applied to security operations — César builds AI/RAG/agent systems specifically for SOC,
-detection, and blue-team workflows, not generic AI applications shown alongside unrelated
-security credentials. This is the claim a plain "AI engineer" or "security analyst" portfolio
-could not truthfully make.
+AI Engineer for secure, evidence-driven systems. César builds and ships AI agents and
+applications that are observable, policy-controlled, and verifiably correct, not just
+prompted and hoped for. Security and verification are the differentiator, not a separate
+track: the control layer that decides whether an agent's work is actually correct (policy
+engines, deterministic quality gates, threat modeling). That discipline comes from 11+ years
+operating safety-critical systems in regulated nuclear medicine. This is the claim a generic
+"AI engineer" portfolio could not truthfully make.
 
 ## Operating Context
 
@@ -36,39 +40,39 @@ could not truthfully make.
   (`src/content/projects`, `src/content/blog`).
 - LinkedIn is a linked professional identity.
 - HTB/Blue Team lab writeups are a planned content stream (not yet published).
-- Contact happens through a form (see Capabilities and Constraints — currently unresolved
-  implementation).
+- Contact happens through the `/contact` form, live since 2026-08-01 (see Capabilities and
+  Constraints).
 
 ## Capabilities and Constraints
 
-- Static site (Astro + Tailwind), no backend or database, Node 20+.
+- Astro 7 + Tailwind 4, static except one on-demand endpoint (`/api/contact`) on Cloudflare
+  Workers; submissions stored in InsForge (Postgres); Node >= 22.
 - CI runs `npm install && npm run build` on every push/PR; must not break the pipeline.
-- **Contact form (required, not yet built):** must actually deliver submissions to César, not
-  just collect them. He wants every submitted field forwarded to him, delivered as a daily
-  digest rather than only a one-off per-submission send. Implementation open — Formspree vs. a
-  Vercel serverless function (see TODO.md); a daily-digest delivery implies some form of
-  storage or batching, which is a real exception to "no backend" and should be resolved
-  deliberately, not by default.
-- CV PDF, final bio copy, and a personal photo/logo do not exist yet — treat as open, not as
+- **Contact form (live since 2026-08-01, ADR-0003):** `/contact` posts to `/api/contact`, which
+  stores every submission in InsForge. Still pending: the daily digest that forwards all
+  submitted fields to César (phase 2: Resend + a Cloudflare Workers Cron Trigger). Until then,
+  submissions are stored but not delivered.
+- Final bio copy and a personal photo/logo do not exist yet — treat as open, not as
   placeholders to design around permanently.
 
 ## Brand Commitments
 
 - Name: César Darío Aguilar. Domain: aigis-cloud.com. GitHub: `cd-aguilar`. LinkedIn linked.
-- Site content is already in English (routes, nav, copy); "HTB Lab" was deliberately renamed
-  to "Blue Team Lab".
+- Site content is already in English (routes, nav, copy). The "AI Lab" and "Blue Team Lab"
+  pages were retired (not renamed) on 2026-08-12: generic content with no real writeups.
 
 ## Evidence on Hand
 
-Four real project repos are already loaded into the portfolio: `rag-api-cloud`,
-`local-rag-second-brain`, `agent-orchestrator-soc`, `blue-team-detection-lab`. No CV PDF yet
-(`public/resume.pdf` missing), no final bio copy, no personal photo/logo. Future work must not
-fabricate a CV, testimonials, client case studies, or metrics that don't exist.
+Five real project repos are loaded into the portfolio (`src/content/projects`):
+`agent-orchestrator-soc`, `aigis-control-plane`, `aigis-detect`, `local-rag-second-brain`,
+`rag-api-cloud`. `blue-team-detection-lab` is not published because its repo is empty. The CV
+exists (`public/resume.pdf`). Still missing: final bio copy and a personal photo/logo. Future
+work must not fabricate a CV, testimonials, client case studies, or metrics that don't exist.
 
 ## Product Principles
 
-- The AI + security-operations intersection is the credibility signal — don't dilute it into
-  two generic, unrelated tracks.
+- Security and verification are the credibility signal: every AI system shown should make
+  its controls and evidence visible. Don't dilute this into two generic, unrelated tracks.
 - Every project shown must be real and traceable to a GitHub repo; no fabricated evidence.
 - Stay static and dependency-light; only add server-side pieces (like the contact form) when a
   capability genuinely requires it, and say so explicitly when it happens.
