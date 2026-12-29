@@ -1,7 +1,7 @@
 # ADR-0003: Formulario de contacto real vía InsForge (única excepción SSR del sitio)
 
 ## Estado
-Aceptada (2026-07-28)
+Aceptada (2026-07-28). El storage en InsForge lo reemplaza ADR-0008 (Cloudflare D1).
 
 ## Contexto
 `PRODUCT.md` define el formulario de contacto como requisito no resuelto, con un detalle

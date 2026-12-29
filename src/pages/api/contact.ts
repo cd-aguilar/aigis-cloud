@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro';
 // y los bindings del Worker se leen por aquí. En local los provee `.dev.vars`.
 import { env as workerEnv } from 'cloudflare:workers';
 
-// Única página no prerenderizada del sitio (ver docs/ADR/0003-insforge-contact-form.md).
+// Única página no prerenderizada del sitio (ver docs/ADR/0008-contact-form-d1.md).
 // Corre como función del Worker de Cloudflare (adapter @astrojs/cloudflare).
 // Ver docs/ADR/0007-hosting-cloudflare-workers.md.
 export const prerender = false;
@@ -36,9 +36,15 @@ interface RateLimiter {
   limit(options: { key: string }): Promise<{ success: boolean }>;
 }
 
+// Subconjunto de la API de D1 que usa este endpoint (binding `CONTACT_DB` en wrangler.jsonc).
+interface ContactDatabase {
+  prepare(query: string): {
+    bind(...values: string[]): { run(): Promise<unknown> };
+  };
+}
+
 interface RuntimeEnv {
-  INSFORGE_BASE_URL?: string;
-  INSFORGE_SERVICE_KEY?: string;
+  CONTACT_DB?: ContactDatabase;
   CONTACT_RATE_LIMITER?: RateLimiter;
 }
 
@@ -96,34 +102,23 @@ export const POST: APIRoute = async (context) => {
     return new Response(JSON.stringify({ error: 'Email inválido' }), { status: 400 });
   }
 
-  const INSFORGE_BASE_URL = env.INSFORGE_BASE_URL;
-  const INSFORGE_SERVICE_KEY = env.INSFORGE_SERVICE_KEY;
-
-  if (!INSFORGE_BASE_URL || !INSFORGE_SERVICE_KEY) {
-    console.error('Faltan INSFORGE_BASE_URL / INSFORGE_SERVICE_KEY en el entorno');
+  const db = env.CONTACT_DB;
+  if (!db) {
+    console.error('Falta el binding CONTACT_DB (D1)');
     return new Response(JSON.stringify({ error: 'Contact form is temporarily unavailable' }), { status: 500 });
   }
 
   try {
-    const res = await fetch(`${INSFORGE_BASE_URL}/api/database/records/contact_submissions`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${INSFORGE_SERVICE_KEY}`,
-        Prefer: 'return=minimal',
-      },
-      body: JSON.stringify({ name, email, message }),
-    });
-
-    if (!res.ok) {
-      const detail = await res.text().catch(() => '');
-      console.error('InsForge insert failed', res.status, detail);
-      return new Response(JSON.stringify({ error: 'No se pudo guardar el mensaje' }), { status: 502 });
-    }
-
-    return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    // Parámetros enlazados: los datos del visitante nunca se concatenan al SQL.
+    await db
+      .prepare('INSERT INTO contact_submissions (name, email, message) VALUES (?1, ?2, ?3)')
+      .bind(name, email, message)
+      .run();
   } catch (err) {
-    console.error('InsForge request error', err);
-    return new Response(JSON.stringify({ error: 'No se pudo contactar el backend' }), { status: 502 });
+    // Solo el mensaje del error: no registrar los datos personales del envío.
+    console.error('D1 insert failed', err instanceof Error ? err.message : 'unknown error');
+    return new Response(JSON.stringify({ error: 'Contact form is temporarily unavailable' }), { status: 502 });
   }
+
+  return new Response(JSON.stringify({ ok: true }), { status: 200 });
 };

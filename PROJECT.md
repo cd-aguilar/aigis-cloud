@@ -45,17 +45,17 @@ Ver `docs/architecture/` para diagramas si se agregan a futuro.
   `local-rag-second-brain`) y se enlazan desde el portafolio en vez de embeberse.
 - Se removió la integración `@astrojs/sitemap` (rompía el build en esta versión); reintentar
   más adelante si aporta valor SEO real.
-- **Formulario de contacto real vía InsForge** (Postgres + REST API), como única excepción
-  SSR del sitio — ver `docs/ADR/0003-insforge-contact-form.md`. Elegido sobre Formspree
+- **Formulario de contacto real, con los envíos en Cloudflare D1**, como única excepción
+  SSR del sitio — ver `docs/ADR/0008-contact-form-d1.md` y ADR-0003. Elegido sobre Formspree
   porque `PRODUCT.md` exige digest diario (no un email por submission), y Formspree no
   soporta eso nativamente.
 - **Retención de los envíos del formulario: 12 meses** (2026-12-13). `/contact` avisa debajo
-  del botón que nombre, email y mensaje se guardan en InsForge (región US) solo para responder,
+  del botón que nombre, email y mensaje se guardan en Cloudflare solo para responder,
   y se conservan hasta 12 meses ("keep them for up to 12 months"). Hoy el borrado no está
   automatizado: es una tarea pendiente de la fase 2 del digest (ADR-0003), ver TODO.md. Hasta
   entonces, los envíos con más de 12 meses hay que borrarlos a mano para cumplir el aviso.
 - **Secrets del proyecto gestionados en Infisical** (fuente de verdad). Cloudflare Workers
-  no lee Infisical directamente: cada secret (ej. `INSFORGE_SERVICE_KEY`) se replica a mano
+  no lee Infisical directamente: cada secret se replica a mano
   como Cloudflare Secret (Workers & Pages → Settings → Variables and secrets) y en
   `.dev.vars` local (gitignoreado) para desarrollo — ver TODO.md para el paso a paso vigente.
 - **Blog automatizado vía GitOps, en Fase 2 de un AI Content Engine más amplio** (proyecto
@@ -86,8 +86,8 @@ Ver `docs/architecture/` para diagramas si se agregan a futuro.
 - [x] Sitio traducido a inglés (rutas, nav, contenido, README)
 - [ ] Contenido real: CV en PDF (`public/resume.pdf`), bio definitiva, foto/logo
 - [ ] Autorizar conector de GitHub (OAuth pendiente) para automatizar sync de proyectos
-- [x] Formulario de contacto real — implementado vía InsForge (ver ADR-0003); falta el paso
-      manual de crear la tabla y cargar los secrets (ver TODO.md), y el digest diario (fase 2)
+- [x] Formulario de contacto real — código sobre Cloudflare D1 (ver ADR-0008); falta crear la
+      base real y desplegar (ver TODO.md), y el digest diario (fase 2)
 - [ ] Integrar con GitHub/LinkedIn para reforzar la marca profesional (ver TODO.md)
 
 ## Pendientes
@@ -96,7 +96,7 @@ Ver TODO.md
 ## Tecnologías
 Astro 4, Tailwind CSS 3, TypeScript (strict), Markdown content collections. Hosting:
 Cloudflare Workers (`@astrojs/cloudflare`, `wrangler`) para el dominio raíz, Vercel para
-`www`. Backend del formulario de contacto: InsForge (Postgres + REST API), ver ADR-0003.
+`www`. Backend del formulario de contacto: Cloudflare D1, ver ADR-0008.
 
 ## Reglas del proyecto
 - Estilo de código: componentes `.astro`, Tailwind utility classes, TypeScript strict.

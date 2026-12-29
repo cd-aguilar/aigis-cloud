@@ -31,10 +31,10 @@ que `npm audit` siga limpio sin él.
 - Sitio prerenderizado. La única ruta on-demand es `POST /api/contact`.
 - `/api/contact` valida origen, `Content-Type`, longitudes y formato de email, tiene un
   honeypot y **rate limiting de 5 envíos por minuto y por IP** (binding `CONTACT_RATE_LIMITER`,
-  Rate Limiting API de Workers), aplicado antes de llamar a InsForge. Supera el límite → 429
+  Rate Limiting API de Workers), aplicado antes de tocar la base. Supera el límite → 429
   con `Retry-After`.
-- El endpoint usa la Service Key de InsForge, que tiene más permisos que los necesarios.
-  Pendiente: reemplazarla por una clave limitada a `INSERT` en `contact_submissions`.
+- Los envíos se guardan en Cloudflare D1 por binding, sin claves (ADR-0008). El endpoint usa
+  parámetros enlazados y no escribe datos del visitante en los logs.
 - **CSP aplicada (modo bloqueo) desde 2026-12-13.** La genera Astro (`security.csp` en
   `astro.config.mjs`) como `<meta http-equiv="content-security-policy">` en cada página:
   - `script-src`: `'self'`, la ruta exacta del widget

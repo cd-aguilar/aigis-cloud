@@ -61,7 +61,7 @@ versión actual del adapter (`@astrojs/cloudflare@14.4.8`, que pide `astro ^7.4.
      registros importados; el correo no se entera.
   3. Verificar sitio y correo.
   4. Recién ahí, desplegar el Worker y apuntarle el dominio.
-  5. Cargar `INSFORGE_SERVICE_KEY` como secret del Worker y probar el formulario.
+  5. Probar el formulario (la base D1 se crea antes de desplegar, ver ADR-0008).
 - El rate limit de `/api/contact` queda resuelto en el propio Worker. Si hiciera falta algo más
   fuerte (bloqueo por país, challenge), se suma encima una regla de WAF.
 - Hay que crear `.dev.vars` local (a partir de `.dev.vars.example`) para levantar el sitio en

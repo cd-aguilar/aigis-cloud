@@ -46,10 +46,10 @@ operating safety-critical systems in regulated nuclear medicine. This is the cla
 ## Capabilities and Constraints
 
 - Astro 7 + Tailwind 4, static except one on-demand endpoint (`/api/contact`) on Cloudflare
-  Workers; submissions stored in InsForge (Postgres); Node >= 22.
+  Workers; submissions stored in Cloudflare D1; Node >= 22.
 - CI runs `npm install && npm run build` on every push/PR; must not break the pipeline.
-- **Contact form (live since 2026-08-01, ADR-0003):** `/contact` posts to `/api/contact`, which
-  stores every submission in InsForge. Still pending: the daily digest that forwards all
+- **Contact form (ADR-0003, storage in ADR-0008):** `/contact` posts to `/api/contact`, which
+  stores every submission in Cloudflare D1 (pending deploy). Still pending: the daily digest that forwards all
   submitted fields to César (phase 2: Resend + a Cloudflare Workers Cron Trigger). Until then,
   submissions are stored but not delivered.
 - Final bio copy and a personal photo/logo do not exist yet — treat as open, not as

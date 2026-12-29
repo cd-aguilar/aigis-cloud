@@ -1,9 +1,9 @@
 # TODO
 
 ## Pendiente
-- [ ] InsForge devuelve 503 "No backend services available for app: i8w4sqcw" (2026-12-13):
-      el formulario de contacto no guarda envíos. Revisar si el proyecto está pausado y
-      reactivarlo; después repetir la prueba de `/contact` de punta a punta.
+- [ ] Formulario en D1 (ADR-0008): crear la base `aigis-contact`, agregar `database_id` en
+      `wrangler.jsonc`, aplicar la migración con `--remote` y probar en `workers.dev`.
+- [ ] Después del cutover: borrar la clave de InsForge de `.dev.vars` y revocarla.
 - [ ] Mergear la rama `chore/hosting-cloudflare` a `main` (main sigue en el merge del PR #8)
       y pasar ADR-0007 de "Propuesta" a "Aceptada".
 - [ ] Cutover de hosting a Cloudflare Workers (ADR-0007), en este orden:
@@ -11,7 +11,7 @@
   2. [ ] Cambiar los nameservers en Hostinger.
   3. [ ] Verificar sitio y correo.
   4. [ ] Desplegar el Worker y apuntarle el dominio.
-  5. [ ] `wrangler secret put INSFORGE_SERVICE_KEY` y probar `/contact` de punta a punta.
+  5. [ ] Probar `/contact` de punta a punta.
   6. [ ] Borrar el proyecto de Vercel y revocar sus tokens.
 - [ ] Revisar `css-what` (5 moderadas, vía `astro` → `svgo`) cuando `svgo` lo actualice, y si
       el `overrides` de `path-to-regexp` sigue haciendo falta (ver SECURITY.md).
@@ -20,7 +20,6 @@
       (verificado el 2026-12-13); falta probar `npm run deploy`.
 - [ ] Actualizar PROJECT.md: la nota del 2026-11-15 y la sección de hosting dual todavía
       hablan de Vercel.
-- [ ] Clave de InsForge solo-INSERT para `/api/contact`.
 - [ ] Si se repone la demo de agent-orchestrator-soc, hostearla fuera de la notebook (no
       volver al Cloudflare Tunnel contra localhost) y recién ahí reponer el campo `demo`.
 - [ ] Case study de `blue-team-detection-lab` — el repo en GitHub está vacío (sin README,

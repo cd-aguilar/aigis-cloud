@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased]
+- **Formulario de contacto en Cloudflare D1 (2026-12-29, ADR-0008).** `/api/contact` guarda los
+  envíos en D1 (binding `CONTACT_DB`, esquema en `migrations/`) en lugar de InsForge, que estaba
+  pausado. El sitio deja de necesitar claves. Pendiente: crear la base real y desplegar.
 - **`npm audit fix` (2026-12-13).** Resuelve las 4 vulnerabilidades altas de `ws` (herramientas
   de build/dev de Cloudflare) actualizando el árbol dentro de los rangos de `package.json`:
   wrangler 4.173, `@cloudflare/vite-plugin` 1.72, Astro 7.5.1, `@astrojs/cloudflare` 14.4.11.
