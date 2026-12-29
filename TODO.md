@@ -1,6 +1,7 @@
 # TODO
 
 ## Pendiente
+- [ ] Sumar Turnstile a `/contact` (el rate limit del Worker es aproximado, ver SECURITY.md).
 - [ ] Avisar cuando llega un envío del formulario (email o Telegram): hoy solo queda en D1.
 - [ ] Después del cutover: borrar la clave de InsForge de `.dev.vars` y revocarla.
 - [ ] Mergear la rama `chore/hosting-cloudflare` a `main` (main sigue en el merge del PR #8)

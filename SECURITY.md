@@ -32,7 +32,9 @@ que `npm audit` siga limpio sin él.
 - `/api/contact` valida origen, `Content-Type`, longitudes y formato de email, tiene un
   honeypot y **rate limiting de 5 envíos por minuto y por IP** (binding `CONTACT_RATE_LIMITER`,
   Rate Limiting API de Workers), aplicado antes de tocar la base. Supera el límite → 429
-  con `Retry-After`.
+  con `Retry-After`. **Es aproximado**: frena ráfagas de una misma conexión, pero en la prueba
+  del 2026-12-29 en `workers.dev`, abriendo una conexión nueva por envío, pasaron 21 de 25.
+  Para un tope firme hace falta Turnstile o una regla de WAF en el dominio.
 - Los envíos se guardan en Cloudflare D1 por binding, sin claves (ADR-0008). El endpoint usa
   parámetros enlazados y no escribe datos del visitante en los logs.
 - **CSP aplicada (modo bloqueo) desde 2026-12-13.** La genera Astro (`security.csp` en

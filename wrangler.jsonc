@@ -22,14 +22,11 @@
   // Rate limiting de /api/contact: 5 envíos por minuto y por IP. Es la Rate Limiting API de
   // Workers, no cuesta nada y corre antes de tocar la base. El endpoint funciona igual si el
   // binding no está (desarrollo local).
-  "unsafe": {
-    "bindings": [
-      {
-        "name": "CONTACT_RATE_LIMITER",
-        "type": "ratelimit",
-        "namespace_id": "1001",
-        "simple": { "limit": 5, "period": 60 }
-      }
-    ]
-  }
+  "ratelimits": [
+    {
+      "name": "CONTACT_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ]
 }
