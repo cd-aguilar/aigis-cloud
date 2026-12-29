@@ -1,8 +1,7 @@
 # TODO
 
 ## Pendiente
-- [ ] Formulario en D1 (ADR-0008): crear la base `aigis-contact`, agregar `database_id` en
-      `wrangler.jsonc`, aplicar la migración con `--remote` y probar en `workers.dev`.
+- [ ] Avisar cuando llega un envío del formulario (email o Telegram): hoy solo queda en D1.
 - [ ] Después del cutover: borrar la clave de InsForge de `.dev.vars` y revocarla.
 - [ ] Mergear la rama `chore/hosting-cloudflare` a `main` (main sigue en el merge del PR #8)
       y pasar ADR-0007 de "Propuesta" a "Aceptada".

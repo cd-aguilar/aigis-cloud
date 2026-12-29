@@ -10,12 +10,12 @@
     "nodejs_compat"
   ],
   // Envíos del formulario de contacto (ver docs/ADR/0008-contact-form-d1.md). El binding no
-  // necesita claves. Falta `database_id`: se agrega al crear la base real con
-  // `wrangler d1 create aigis-contact`. En local no hace falta.
+  // necesita claves, y `database_id` no es secreto.
   "d1_databases": [
     {
       "binding": "CONTACT_DB",
       "database_name": "aigis-contact",
+      "database_id": "8ba54309-d40f-4eec-b923-e1a8c555389a",
       "migrations_dir": "migrations"
     }
   ],
