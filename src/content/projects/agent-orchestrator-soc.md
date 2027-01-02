@@ -1,6 +1,7 @@
 ---
 title: "agent-orchestrator-soc"
 summary: "Multi-agent SOC triage system (LangGraph supervisor-worker) that turns a raw alert into a severity-scored triage report — real threat-intel enrichment (VirusTotal/AbuseIPDB/OTX), a human-approval gate before any High/Critical report closes, and a regression eval (5/5) to catch prompt/model regressions. Deployed live and triggered via n8n, validated end-to-end against real Wazuh/Elasticsearch alerts."
+seoDescription: "Multi-agent SOC triage with LangGraph: threat-intel enrichment, RAG research and a human-approval gate before any High or Critical report closes."
 stack: ["LangGraph", "FastAPI", "Ollama", "ChromaDB", "n8n", "MITRE ATT&CK"]
 role: "AI Engineer / Detection Engineer"
 repo: "https://github.com/cd-aguilar/agent-orchestrator-soc"

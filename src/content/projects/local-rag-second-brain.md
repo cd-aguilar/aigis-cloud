@@ -1,6 +1,7 @@
 ---
 title: "local-rag-second-brain"
 summary: "100% local RAG over an Obsidian vault (markdown-aware chunking, Ollama, ChromaDB) so hundreds of technical notes and lab writeups become queryable and cited — nothing leaves the machine. The foundation project the other two reuse."
+seoDescription: "Fully local RAG over an Obsidian vault with Ollama and ChromaDB: cited answers from hundreds of notes, with no data leaving the machine."
 stack: ["Ollama", "ChromaDB", "LangChain", "Python"]
 role: "AI Engineer"
 repo: "https://github.com/cd-aguilar/local-rag-second-brain"

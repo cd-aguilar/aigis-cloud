@@ -15,11 +15,28 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  // Título completo, sin el sufijo del sitio (lo usa el inicio).
+  fullTitle?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  publishedTime?: Date;
+  // Datos estructurados (schema.org) propios de la página.
+  jsonLd?: Record<string, unknown>;
 }
 const {
   title,
   description = 'César Darío Aguilar — AI & Cloud Security Engineer specializing in Detection Engineering and Security Automation. Portfolio, labs, and technical blog.',
+  fullTitle,
+  ogType = 'website',
+  publishedTime,
+  jsonLd,
 } = Astro.props;
+
+const pageTitle = fullTitle ?? `${title} · aigis-cloud`;
+// El Worker sirve las páginas con barra final y redirige el resto: la canónica la lleva siempre.
+const canonical = new URL(Astro.url.pathname.replace(/(index)?(\.html)?\/?$/, '/'), Astro.site).href;
+const ogImage = new URL('/og.png', Astro.site).href;
+// `<` escapado para que ningún texto pueda cerrar la etiqueta <script>.
+const jsonLdText = jsonLd && JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en">
@@ -29,10 +46,22 @@ const {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b1120" />
-    <title>{title} · aigis-cloud</title>
-    <meta property="og:title" content={`${title} · aigis-cloud`} />
+    <meta name="author" content="César Darío Aguilar" />
+    <title>{pageTitle}</title>
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="aigis-cloud" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="César Darío Aguilar, AI Engineer: secure, evidence-driven AI systems" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLdText && <script is:inline type="application/ld+json" set:html={jsonLdText} />}
     <style>
       body { font-family: 'Inter', system-ui, sans-serif; }
       code, .mono { font-family: 'JetBrains Mono', monospace; }

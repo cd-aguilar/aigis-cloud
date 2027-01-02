@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased]
+- **SEO (2027-01-01).** URL canónica, Open Graph con imagen (`public/og.png`), datos estructurados
+  (Person, WebSite, BlogPosting, CreativeWork), `sitemap.xml`, descripciones propias por página y
+  enlaces internos con barra final.
 - **Producción en Cloudflare Workers (2027-01-01, ADR-0007).** `www` y la raíz los sirve el Worker;
   los dominios quedan declarados en `wrangler.jsonc`.
 - Actualizados el inicio, `/resume` y el CV (2027-01-01).

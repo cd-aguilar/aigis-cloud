@@ -1,6 +1,7 @@
 ---
 title: "aigis-detect"
 summary: "SOC homelab with a real SIEM/SOAR/DFIR stack (Elastic, Wazuh, TheHive, Velociraptor) and a local AI triage agent, validated against Atomic Red Team with an honest, measured evaluation harness — not a demo against synthetic logs."
+seoDescription: "SOC homelab with Elastic, Wazuh, TheHive and Velociraptor, plus a local AI triage agent measured against Atomic Red Team, with honest results."
 stack: ["Elastic Stack", "Wazuh", "TheHive", "Velociraptor", "Ollama", "Terraform"]
 role: "Detection Engineer / AI Security"
 repo: "https://github.com/cd-aguilar/aigis-detect"

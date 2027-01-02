@@ -7,6 +7,8 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
+    // Descripción para buscadores (meta description): corta, sin repetir el summary entero.
+    seoDescription: z.string().max(165),
     stack: z.array(z.string()),
     role: z.string(),
     repo: z.string().url().optional(),

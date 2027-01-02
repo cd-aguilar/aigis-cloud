@@ -1,6 +1,7 @@
 ---
 title: "rag-api-cloud"
 summary: "Production RAG deployment on AWS (ECS Fargate + Bedrock, VPC/ALB, Terraform, GitHub Actions OIDC) that answers the question a Cloud/DevOps interviewer actually asks: what does it take to run this as a real, internet-facing service, not a notebook demo."
+seoDescription: "RAG API on AWS with ECS Fargate, Bedrock, Terraform and GitHub Actions OIDC, deployable on demand and torn down after each demo."
 stack: ["FastAPI", "AWS Bedrock", "Terraform", "Docker", "GitHub Actions"]
 role: "AI Engineer / Cloud"
 repo: "https://github.com/cd-aguilar/rag-api-cloud"

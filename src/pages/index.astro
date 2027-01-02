@@ -12,7 +12,32 @@ const focus = [
   { title: 'Cloud Infrastructure', detail: 'AWS, GCP, Terraform, Docker, CI/CD — the operational backbone every AI system needs in production.' },
 ];
 ---
-<Base title="AI Engineer">
+<Base
+  title="AI Engineer"
+  fullTitle="César Darío Aguilar · AI Engineer for secure AI systems"
+  description="AI Engineer building secure, evidence-driven AI agents and RAG systems. 4 years in AI engineering, 11+ years in regulated nuclear medicine. Open to remote roles."
+  jsonLd={{
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': 'https://www.aigis-cloud.com/#website',
+        url: 'https://www.aigis-cloud.com/',
+        name: 'aigis-cloud',
+        inLanguage: 'en',
+        publisher: { '@id': 'https://www.aigis-cloud.com/#person' },
+      },
+      {
+        '@type': 'Person',
+        '@id': 'https://www.aigis-cloud.com/#person',
+        name: 'César Darío Aguilar',
+        url: 'https://www.aigis-cloud.com/',
+        jobTitle: 'AI Engineer',
+        knowsAbout: ['AI Security', 'LLM agents', 'Retrieval-augmented generation', 'Detection engineering', 'Cloud security'],
+        sameAs: ['https://github.com/cd-aguilar', 'https://www.linkedin.com/in/cesar-dario-aguilar-ai/'],
+      },
+    ],
+  }}
+>
   <section class="relative overflow-hidden pb-20 pt-20 md:pt-28">
     <div class="relative mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-[1.2fr_1fr] md:items-center">
       <div class="reveal">
@@ -30,8 +55,8 @@ const focus = [
           on afterward; it's how I was trained to build things that can't fail quietly.
         </p>
         <div class="mt-8 flex flex-wrap gap-4">
-          <a href="/portfolio" class="btn-primary">View portfolio</a>
-          <a href="/resume" class="btn-secondary">View resume</a>
+          <a href="/portfolio/" class="btn-primary">View portfolio</a>
+          <a href="/resume/" class="btn-secondary">View resume</a>
         </div>
       </div>
       <div class="reveal overflow-hidden rounded-lg border border-white/10 bg-white/3">
@@ -72,12 +97,12 @@ const focus = [
         <p class="kicker">Selected work</p>
         <h2 class="mt-2 text-2xl font-bold text-white">Featured projects</h2>
       </div>
-      <a href="/portfolio" class="text-sm text-accent hover:underline">View all →</a>
+      <a href="/portfolio/" class="text-sm text-accent hover:underline">View all →</a>
     </div>
     <div class="grid gap-6 md:grid-cols-3">
       {projects.map((p, i) => (
         <a
-          href={`/portfolio/${p.id}`}
+          href={`/portfolio/${p.id}/`}
           class:list={['group card reveal', { 'card-featured': i === 0 }]}
         >
           <h3 class="font-semibold text-white group-hover:text-accent">{p.data.title}</h3>

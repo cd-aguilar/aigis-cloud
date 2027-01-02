@@ -1,6 +1,7 @@
 ---
 title: "aigis-control-plane"
 summary: "Evidence-driven control plane for AI coding agents — deterministic policy engine, Docker-isolated execution, quality gates the agent can't write to, and 8 scripted security evals. Found and closed its own P0 scope bypass; post-fix benchmark 24/24 PASS against Claude in Docker, $0.040 cost-to-pass."
+seoDescription: "Control plane for AI coding agents: deterministic policy engine, Docker sandbox and evidence-based quality gates the agent cannot write to."
 stack: ["Python", "Pydantic", "Docker", "Policy Engine", "Claude API"]
 role: "AI Engineer / Security"
 repo: "https://github.com/cd-aguilar/aigis-control-plane"

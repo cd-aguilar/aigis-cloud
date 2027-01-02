@@ -13,9 +13,20 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 ---
-<Base title={project.data.title} description={project.data.summary}>
+<Base title={project.data.title} description={project.data.seoDescription}
+  ogType="article"
+  jsonLd={{
+    '@type': 'CreativeWork',
+    name: project.data.title,
+    description: project.data.seoDescription,
+    url: new URL(`/portfolio/${project.id}/`, Astro.site).href,
+    keywords: project.data.stack.join(', '),
+    author: { '@type': 'Person', '@id': 'https://www.aigis-cloud.com/#person', name: 'César Darío Aguilar' },
+    ...(project.data.repo && { sameAs: project.data.repo }),
+  }}
+>
   <article class="mx-auto max-w-3xl px-6 py-16">
-    <a href="/portfolio" class="text-sm text-accent hover:underline">← Portfolio</a>
+    <a href="/portfolio/" class="text-sm text-accent hover:underline">← Portfolio</a>
     <p class="kicker mt-4">~/portfolio/{project.id}</p>
     <h1 class="mt-2 text-3xl font-bold text-white md:text-4xl">{project.data.title}</h1>
     <p class="mt-3 max-w-2xl text-slate-400">{project.data.summary}</p>
