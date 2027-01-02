@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- **Licencia (2027-01-02).** Apache-2.0 para el código; contenido, CV e imágenes quedan excluidos (ver README).
 - **Correcciones de auditoría (2027-01-01).**
   - Formulario: `Origin` obligatorio, tipos validados, máximo 16 KB, cierre si falta el limitador,
     aviso por correo sin datos del visitante y borrado diario a los 12 meses (`src/worker.ts`).

@@ -57,3 +57,7 @@ Cloudflare Workers, deployed manually with `npm run deploy`. The custom domains 
 
 - LinkedIn: [in/cesar-dario-aguilar-ai](https://www.linkedin.com/in/cesar-dario-aguilar-ai)
 - Email: cda.admin@aigis-cloud.com
+
+## License
+
+The source code is licensed under [Apache-2.0](LICENSE). Not covered, all rights reserved: the content in `src/content/`, the personal copy on the pages, the resume and the images in `public/`. Third-party files under `.claude/skills/` and `.github/skills/` keep their own licenses.
