@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased]
+- **Página de privacidad (2027-01-01).** Nueva `/privacy`: datos del formulario, correo, asistente
+  de voz, datos técnicos, plazos y derechos (Ley 25.326). Enlazada desde el pie, `/contact` y el
+  asistente, que ahora avisa que la conversación puede grabarse.
 - **Formulario de contacto en Cloudflare D1 (2026-12-29, ADR-0008).** `/api/contact` guarda los
   envíos en D1 (binding `CONTACT_DB`, esquema en `migrations/`) en lugar de InsForge, que estaba
   pausado. El sitio deja de necesitar claves. Base `aigis-contact` creada y formulario probado

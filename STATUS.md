@@ -18,20 +18,20 @@ apuntarle el dominio.
 | Formulario público | Roto: falta `INSFORGE_SERVICE_KEY` en Vercel e InsForge no responde (503) |
 | Formulario en la copia | Funciona, guarda en D1 (`aigis-contact`), probado el 2027-01-01 |
 | Correo | Email Routing: `dario@` y `cda.admin@` reciben. **Solo recepción, no envía** |
-| SPF / DKIM / DMARC | SPF y DKIM publicados; **DMARC falta** |
+| SPF / DKIM / DMARC | Publicados; DMARC en `p=reject` desde el 2027-01-01 |
 | Túnel `SOC_agent` | Apagado en la PC; falta borrarlo en la cuenta vieja de Cloudflare |
 
 ## Repo
-- Rama de trabajo: `feat/contact-d1`, 17 commits sobre `origin/main`, **sin subir a GitHub**
+- Rama de trabajo: `feat/contact-d1`, subida a GitHub como respaldo, sin mergear
   (incluye `fix/privacy-hardening`).
 - **No mergear a `main` mientras Vercel publique desde ahí**: el código solo funciona en Workers.
 
 ## Próximos pasos, en orden
-1. Agregar DMARC.
+1. Revisar `/privacy` y publicarla en la copia.
 2. Turnstile en `/contact`.
 3. Aviso por Telegram de cada envío (hoy quedan en D1 sin avisar).
 4. Probar en la copia y apuntar el dominio al Worker (cutover, ADR-0007).
-5. Subir la rama, mergear a `main` y borrar el proyecto de Vercel.
+5. Mergear a `main` y borrar el proyecto de Vercel.
 6. Entrar a la cuenta vieja de Cloudflare y borrar el túnel.
 7. Proveedor de correo para enviar como `dario@`. Antes de contratarlo, DMARC en `p=none`.
 8. DNSSEC y CAA, después del cutover.

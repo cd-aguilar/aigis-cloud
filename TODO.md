@@ -1,7 +1,10 @@
 # TODO
 
 ## Pendiente
-- [ ] Agregar DMARC al dominio.
+- [ ] ElevenLabs: reducir la retención del agente (por defecto 2 años) y desactivar la grabación de
+      audio; después ajustar el plazo en `/privacy`.
+- [ ] Revisar `/privacy` con un abogado antes de abrir la consultora (incluye si corresponde
+      inscribir la base ante la AAIP).
 - [ ] Sumar Turnstile a `/contact` (el rate limit del Worker es aproximado, ver SECURITY.md).
 - [ ] Avisar cuando llega un envío del formulario por Telegram: hoy solo queda en D1.
 - [ ] Después del cutover: borrar la clave de InsForge de `.dev.vars` y revocarla.
