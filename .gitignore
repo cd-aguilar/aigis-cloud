@@ -7,6 +7,9 @@ dist/
 .DS_Store
 *.log
 
+# Notas internas: este repo es público
+STATUS.md
+
 # Generated at build/dev time by scripts/check-resume.mjs — not source
 src/generated/
 

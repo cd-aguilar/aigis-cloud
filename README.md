@@ -4,7 +4,7 @@ Live site: https://aigis-cloud.com
 
 Personal portfolio and technical blog for Cesar Dario Aguilar — Chemical Engineer transitioning into AI Engineering with a Cybersecurity Blue Team focus.
 
-Built with Astro, Tailwind CSS and TypeScript. Deployed on Vercel.
+Built with Astro, Tailwind CSS and TypeScript. Deployed on Cloudflare Workers.
 
 ## What's on the site
 
@@ -18,7 +18,7 @@ Built with Astro, Tailwind CSS and TypeScript. Deployed on Vercel.
 
 - Astro + Tailwind CSS + TypeScript
 - Markdown content collections (`src/content/projects`, `src/content/blog`)
-- Hosting: Vercel (custom domain `aigis-cloud.com`)
+- Hosting: Cloudflare Workers (custom domain `aigis-cloud.com`)
 
 ## Development
 
@@ -51,7 +51,7 @@ public/
 
 ## Deployment
 
-Connected to Vercel. Every push to `main` deploys automatically. Domain `aigis-cloud.com` is pointed from the Vercel dashboard.
+Cloudflare Workers, deployed manually with `npm run deploy`. The custom domains are declared in `wrangler.jsonc`.
 
 ## Connect
 

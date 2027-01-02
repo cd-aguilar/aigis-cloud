@@ -1,7 +1,7 @@
 # PROJECT.md — Contexto para IA
 
 > **Nota 2027-01-01:** las secciones de hosting dual y Vercel de este documento son históricas.
-> El destino es Cloudflare Workers (ADR-0007); el estado vigente está en `STATUS.md`.
+> El sitio corre en Cloudflare Workers desde el 2027-01-01 (ADR-0007).
 
 > Leer este archivo primero, completo, antes de proponer cambios o explorar el repo.
 > Si existe `AI/GlobalContext.md` en el workspace raíz (perfil, objetivos de carrera,

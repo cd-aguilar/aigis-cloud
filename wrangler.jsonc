@@ -2,6 +2,13 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "aigis-cloud",
   "compatibility_date": "2026-11-15",
+  // Dominio de producción (ADR-0007). Wrangler crea y administra los registros DNS de ambos.
+  "routes": [
+    { "pattern": "www.aigis-cloud.com", "custom_domain": true },
+    { "pattern": "aigis-cloud.com", "custom_domain": true }
+  ],
+  // Copia en workers.dev, para comparar contra producción.
+  "workers_dev": true,
   "observability": {
     "enabled": true
   },

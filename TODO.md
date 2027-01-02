@@ -8,14 +8,13 @@
 - [ ] Sumar Turnstile a `/contact` (el rate limit del Worker es aproximado, ver SECURITY.md).
 - [ ] Avisar cuando llega un envío del formulario por Telegram: hoy solo queda en D1.
 - [ ] Después del cutover: borrar la clave de InsForge de `.dev.vars` y revocarla.
-- [ ] Mergear la rama `chore/hosting-cloudflare` a `main` (main sigue en el merge del PR #8)
-      y pasar ADR-0007 de "Propuesta" a "Aceptada".
+- [ ] Mergear `feat/contact-d1` a `main` (incluye `chore/hosting-cloudflare`, PR #9).
 - [ ] Cutover de hosting a Cloudflare Workers (ADR-0007), en este orden:
   1. [x] Agregar el dominio a Cloudflare e importar la zona actual de Hostinger (MX incluidos).
   2. [x] Cambiar los nameservers en Hostinger (2027-01-01).
   3. [x] Verificar sitio y correo (2027-01-01; el correo pasó a Email Routing, solo recepción).
-  4. [ ] Desplegar el Worker y apuntarle el dominio.
-  5. [ ] Probar `/contact` de punta a punta.
+  4. [x] Desplegar el Worker y apuntarle el dominio (2027-01-01).
+  5. [x] Probar `/contact` de punta a punta (2027-01-01).
   6. [ ] Borrar el proyecto de Vercel y revocar sus tokens.
 - [ ] Revisar `css-what` (5 moderadas, vía `astro` → `svgo`) cuando `svgo` lo actualice, y si
       el `overrides` de `path-to-regexp` sigue haciendo falta (ver SECURITY.md).
@@ -89,13 +88,6 @@
       el contenido se renderizaba sin estilo.
 - [x] CV real subido a `public/resume.pdf` (v2, 2026-07-24) — la página `/resume` ya
       detecta el archivo en build y muestra el botón de descarga real
-- [x] CV alineado con LinkedIn (v3, 2026-08-02): corregido título de rol a "Radiation
-      Safety Officer" y organización a "Nuclear Medicine and Radioterapy Center" para que
-      coincida exactamente con el perfil actualizado
-- [x] Perfil de LinkedIn actualizado (2026-08-02): About reescrito (sin stack/años), Top
-      skills +FastAPI, servicio "Custom Software Development" agregado y publicado, fecha
-      de fin de "Radiation Safety Officer" corregida a ene 2023 (ya no se superpone con el
-      rol actual)
 - [x] Email de contacto unificado a `cda.admin@aigis-cloud.com` en `/contact` (coincide
       con el CV).
 - [x] Correo personal fuera del repo público (2026-12-13): README.md y SECURITY.md pasan a

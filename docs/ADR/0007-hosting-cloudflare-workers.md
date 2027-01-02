@@ -1,7 +1,7 @@
 # ADR-0007: Hosting único en Cloudflare Workers (reemplaza ADR-0005)
 
 ## Estado
-Propuesta (2026-11-15). Reemplaza a ADR-0005, del mismo día.
+Aceptada. Propuesta el 2026-11-15, en producción desde el 2027-01-01. Reemplaza a ADR-0005.
 
 ## Contexto
 ADR-0005 movió el hosting a Vercel para arreglar `/api/contact`, que devolvía 404 porque el

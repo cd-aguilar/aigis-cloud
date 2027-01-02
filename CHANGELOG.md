@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased]
+- **Producción en Cloudflare Workers (2027-01-01, ADR-0007).** `www` y la raíz los sirve el Worker;
+  los dominios quedan declarados en `wrangler.jsonc`.
+- Actualizados el inicio, `/resume` y el CV (2027-01-01).
 - **Página de privacidad (2027-01-01).** Nueva `/privacy`: datos del formulario, correo, asistente
   de voz, datos técnicos, plazos y derechos (Ley 25.326). Enlazada desde el pie, `/contact` y el
   asistente, que ahora avisa que la conversación puede grabarse.
@@ -77,9 +80,7 @@
 - Secrets del proyecto migrados a **Infisical** como fuente de verdad (antes solo vivían en
   `.dev.vars`/Cloudflare directo). Cloudflare Workers no lee Infisical, así que cada secret
   se sigue replicando a mano en Cloudflare (secret) y `.dev.vars` local — ver TODO.md. CLI
-  instalado, logueado, y repo linkeado (`.infisical.json`). **Incidente:** un comando sin
-  filtrar (`infisical secrets --env=dev`) volcó las 10 secrets del workspace en texto plano a
-  una terminal/sesión — en rotación por Dario.
+  instalado, logueado, y repo linkeado (`.infisical.json`).
 - Dominio raíz `aigis-cloud.com` migrado a Cloudflare Workers (`www` sigue en Vercel sin
   cambios) — decisión tomada al configurar seguridad del dominio (SSL Full Strict, HSTS,
   WAF, Bot Fight Mode). Mergeado el PR auto-generado por Cloudflare con el adapter
