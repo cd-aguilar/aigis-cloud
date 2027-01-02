@@ -11,6 +11,10 @@ const projects = defineCollection({
     seoDescription: z.string().max(165),
     stack: z.array(z.string()),
     role: z.string(),
+    // "Production" solo con evidencia de operación real y continua.
+    status: z.enum(['Production', 'Prototype', 'Laboratory', 'Proof of Concept', 'In Development', 'Planned']),
+    limitations: z.array(z.string()).min(1),
+    evidence: z.array(z.object({ label: z.string(), url: z.string().url() })).min(1),
     repo: z.string().url().optional(),
     demo: z.string().url().optional(),
     featured: z.boolean().default(false),

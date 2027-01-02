@@ -21,14 +21,16 @@ interface Props {
   publishedTime?: Date;
   // Datos estructurados (schema.org) propios de la página.
   jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
 }
 const {
   title,
-  description = 'César Darío Aguilar — AI & Cloud Security Engineer specializing in Detection Engineering and Security Automation. Portfolio, labs, and technical blog.',
+  description = 'César Darío Aguilar, AI Engineer focused on AI Security. Portfolio and technical blog.',
   fullTitle,
   ogType = 'website',
   publishedTime,
   jsonLd,
+  noindex = false,
 } = Astro.props;
 
 const pageTitle = fullTitle ?? `${title} · aigis-cloud`;
@@ -48,6 +50,7 @@ const jsonLdText = jsonLd && JSON.stringify({ '@context': 'https://schema.org', 
     <meta name="theme-color" content="#0b1120" />
     <meta name="author" content="César Darío Aguilar" />
     <title>{pageTitle}</title>
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <meta property="og:site_name" content="aigis-cloud" />
     <meta property="og:locale" content="en_US" />
@@ -58,7 +61,7 @@ const jsonLdText = jsonLd && JSON.stringify({ '@context': 'https://schema.org', 
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="César Darío Aguilar, AI Engineer: secure, evidence-driven AI systems" />
+    <meta property="og:image:alt" content="César Darío Aguilar, AI Engineer focused on AI Security" />
     {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
     {jsonLdText && <script is:inline type="application/ld+json" set:html={jsonLdText} />}

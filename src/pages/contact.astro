@@ -9,17 +9,17 @@ import Base from '../layouts/Base.astro';
 
     <form id="contact-form" class="reveal card mt-8 flex flex-col gap-4">
       <div>
-        <label for="name" class="mono text-xs uppercase tracking-widest text-slate-500">Name</label>
+        <label for="name" class="mono text-xs uppercase tracking-widest text-slate-400">Name</label>
         <input id="name" name="name" type="text" required maxlength="200"
           class="mt-1 w-full rounded-md border border-white/10 bg-white/3 px-3 py-2 text-sm text-white placeholder:text-slate-600 focus:border-accent/50 focus:outline-hidden" />
       </div>
       <div>
-        <label for="email" class="mono text-xs uppercase tracking-widest text-slate-500">Email</label>
+        <label for="email" class="mono text-xs uppercase tracking-widest text-slate-400">Email</label>
         <input id="email" name="email" type="email" required maxlength="200"
           class="mt-1 w-full rounded-md border border-white/10 bg-white/3 px-3 py-2 text-sm text-white placeholder:text-slate-600 focus:border-accent/50 focus:outline-hidden" />
       </div>
       <div>
-        <label for="message" class="mono text-xs uppercase tracking-widest text-slate-500">Message</label>
+        <label for="message" class="mono text-xs uppercase tracking-widest text-slate-400">Message</label>
         <textarea id="message" name="message" rows="5" required maxlength="5000"
           class="mt-1 w-full rounded-md border border-white/10 bg-white/3 px-3 py-2 text-sm text-white placeholder:text-slate-600 focus:border-accent/50 focus:outline-hidden"></textarea>
       </div>
@@ -31,20 +31,20 @@ import Base from '../layouts/Base.astro';
 
       <button type="submit" class="btn-primary mt-2 self-start">Send message</button>
       <p class="text-xs text-slate-400">We store your name, email and message with Cloudflare only to reply to you, and keep them for up to 12 months. <a href="/privacy/" class="text-accent underline">Privacy</a></p>
-      <p id="contact-status" class="mono text-xs text-slate-500" role="status"></p>
+      <p id="contact-status" class="mono text-xs text-slate-400" role="status"></p>
     </form>
 
     <div class="reveal mt-8 divide-y divide-white/10 rounded-lg border border-white/10 bg-white/2">
       <div class="flex items-baseline justify-between gap-6 px-6 py-4">
-        <p class="mono text-xs uppercase tracking-widest text-slate-500">Email</p>
+        <p class="mono text-xs uppercase tracking-widest text-slate-400">Email</p>
         <a href="mailto:cda.admin@aigis-cloud.com" class="text-accent hover:underline">cda.admin@aigis-cloud.com</a>
       </div>
       <div class="flex items-baseline justify-between gap-6 px-6 py-4">
-        <p class="mono text-xs uppercase tracking-widest text-slate-500">GitHub</p>
+        <p class="mono text-xs uppercase tracking-widest text-slate-400">GitHub</p>
         <a href="https://github.com/cd-aguilar" target="_blank" rel="noopener" class="text-accent hover:underline">github.com/cd-aguilar</a>
       </div>
       <div class="flex items-baseline justify-between gap-6 px-6 py-4">
-        <p class="mono text-xs uppercase tracking-widest text-slate-500">LinkedIn</p>
+        <p class="mono text-xs uppercase tracking-widest text-slate-400">LinkedIn</p>
         <a href="https://www.linkedin.com/in/cesar-dario-aguilar-ai/" target="_blank" rel="noopener" class="text-accent hover:underline">linkedin.com/in/cesar-dario-aguilar-ai</a>
       </div>
     </div>

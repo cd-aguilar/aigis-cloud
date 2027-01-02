@@ -1,14 +1,22 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "aigis-cloud",
+  // src/worker.ts = Astro + la tarea programada de borrado.
+  "main": "./src/worker.ts",
   "compatibility_date": "2026-11-15",
   // Dominio de producción (ADR-0007). Wrangler crea y administra los registros DNS de ambos.
   "routes": [
     { "pattern": "www.aigis-cloud.com", "custom_domain": true },
     { "pattern": "aigis-cloud.com", "custom_domain": true }
   ],
-  // Copia en workers.dev, para comparar contra producción.
-  "workers_dev": true,
+  // Sin copia pública en workers.dev: compartía la base y no heredaba los ajustes de la zona.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Borrado diario de envíos con más de 12 meses (03:17 en Argentina).
+  "triggers": { "crons": ["17 6 * * *"] },
+  // Aviso por correo de cada envío. Solo puede escribir a direcciones verificadas de la cuenta;
+  // el destinatario está en el secret NOTIFY_TO.
+  "send_email": [{ "name": "NOTIFY_EMAIL" }],
   "observability": {
     "enabled": true
   },
@@ -27,8 +35,8 @@
     }
   ],
   // Rate limiting de /api/contact: 5 envíos por minuto y por IP. Es la Rate Limiting API de
-  // Workers, no cuesta nada y corre antes de tocar la base. El endpoint funciona igual si el
-  // binding no está (desarrollo local).
+  // Workers, no cuesta nada y corre antes de leer el cuerpo. En producción, si el binding
+  // falta, el endpoint responde 503.
   "ratelimits": [
     {
       "name": "CONTACT_RATE_LIMITER",

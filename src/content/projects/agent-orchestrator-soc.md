@@ -1,12 +1,23 @@
 ---
 title: "agent-orchestrator-soc"
-summary: "Multi-agent SOC triage system (LangGraph supervisor-worker) that turns a raw alert into a severity-scored triage report — real threat-intel enrichment (VirusTotal/AbuseIPDB/OTX), a human-approval gate before any High/Critical report closes, and a regression eval (5/5) to catch prompt/model regressions. Deployed live and triggered via n8n, validated end-to-end against real Wazuh/Elasticsearch alerts."
+summary: "Multi-agent SOC triage system (LangGraph supervisor-worker) that turns a raw alert into a severity-scored triage report — real threat-intel enrichment (VirusTotal/AbuseIPDB/OTX), a human-approval gate before any High/Critical report closes, and a regression eval (5/5) to catch prompt/model regressions. Runs locally, triggered via n8n, and validated end-to-end against real Wazuh/Elasticsearch alerts."
 seoDescription: "Multi-agent SOC triage with LangGraph: threat-intel enrichment, RAG research and a human-approval gate before any High or Critical report closes."
 stack: ["LangGraph", "FastAPI", "Ollama", "ChromaDB", "n8n", "MITRE ATT&CK"]
 role: "AI Engineer / Detection Engineer"
+status: "Laboratory"
+limitations:
+  - "Designed to run on a local machine. The API is not hardened to be exposed to a network."
+  - "The regression suite has five cases: it catches regressions, it does not measure accuracy."
+evidence:
+  - label: "Regression cases"
+    url: "https://github.com/cd-aguilar/agent-orchestrator-soc/blob/main/eval/cases.json"
+  - label: "Regression script"
+    url: "https://github.com/cd-aguilar/agent-orchestrator-soc/blob/main/eval/run_regression.py"
+  - label: "CI runs"
+    url: "https://github.com/cd-aguilar/agent-orchestrator-soc/actions"
 repo: "https://github.com/cd-aguilar/agent-orchestrator-soc"
 featured: true
-order: 1
+order: 3
 ---
 
 **Problem.** A SOC analyst triaging a raw alert has to do three different kinds of work in sequence: enrich it with threat intel, research it against internal knowledge (MITRE techniques, runbooks, past HTB writeups), and write it up with a severity and recommended action. Doing all of that with a single prompt-plus-RAG call produces shallow, unreliable output. The goal was to demonstrate actual multi-agent orchestration — the pattern production AI Engineering teams use — not "a prompt with retrieval bolted on."

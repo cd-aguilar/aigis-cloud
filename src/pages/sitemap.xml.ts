@@ -7,7 +7,8 @@ export const prerender = true;
 
 export const GET: APIRoute = async ({ site }) => {
   const pages = Object.keys(import.meta.glob('./**/*.astro'))
-    .filter((file) => !file.includes('['))
+    // /services no se indexa hasta que la oferta comercial esté lista.
+    .filter((file) => !file.includes('[') && file !== './services.astro')
     .map((file) => file.replace(/^\./, '').replace(/(index)?\.astro$/, ''))
     .map((path) => ({ path: path.endsWith('/') ? path : `${path}/`, lastmod: undefined as string | undefined }));
   const projects = (await getCollection('projects')).map((p) => ({ path: `/portfolio/${p.id}/`, lastmod: undefined }));

@@ -1,6 +1,14 @@
 # Changelog
 
 ## [Unreleased]
+- **Correcciones de auditoría (2027-01-01).**
+  - Formulario: `Origin` obligatorio, tipos validados, máximo 16 KB, cierre si falta el limitador,
+    aviso por correo sin datos del visitante y borrado diario a los 12 meses (`src/worker.ts`).
+  - Dependencias: 0 vulnerabilidades. Sin copia en `workers.dev` ni despliegues de Vercel.
+  - Páginas nuevas: `/about`, `/security` y `/subprocessors`. `/privacy` suma la leyenda de la AAIP,
+    el posible uso de conversaciones por ElevenLabs y el plazo de los registros.
+  - Proyectos con estado, limitaciones y evidencia obligatorios. `/services` sale del menú.
+  - Contraste y desborde en celulares.
 - **SEO (2027-01-01).** URL canónica, Open Graph con imagen (`public/og.png`), datos estructurados
   (Person, WebSite, BlogPosting, CreativeWork), `sitemap.xml`, descripciones propias por página y
   enlaces internos con barra final.

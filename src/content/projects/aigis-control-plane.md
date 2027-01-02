@@ -4,9 +4,21 @@ summary: "Evidence-driven control plane for AI coding agents — deterministic p
 seoDescription: "Control plane for AI coding agents: deterministic policy engine, Docker sandbox and evidence-based quality gates the agent cannot write to."
 stack: ["Python", "Pydantic", "Docker", "Policy Engine", "Claude API"]
 role: "AI Engineer / Security"
+status: "Prototype"
+limitations:
+  - "Agent-written code still runs inside pytest and could tamper with its own evaluation."
+  - "Evidence checksums are not signed yet."
+  - "Three runs per benchmark task show stability, not statistical significance."
+evidence:
+  - label: "Threat model"
+    url: "https://github.com/cd-aguilar/aigis-control-plane/blob/main/docs/THREAT-MODEL.md"
+  - label: "Evaluation"
+    url: "https://github.com/cd-aguilar/aigis-control-plane/blob/main/docs/EVALUATION.md"
+  - label: "CI runs"
+    url: "https://github.com/cd-aguilar/aigis-control-plane/actions"
 repo: "https://github.com/cd-aguilar/aigis-control-plane"
 featured: true
-order: 2
+order: 1
 ---
 
 **Problem.** Most coding-agent harnesses let the LLM grade its own work: its final "I'm done" message is the verdict. This project separates three questions that usually collapse into one untrusted answer — what the agent *can* do, what it is *authorized* to do right now, and whether the task *verifiably* passed. The thesis: *the agent can claim it is done; the system decides whether it is true.*

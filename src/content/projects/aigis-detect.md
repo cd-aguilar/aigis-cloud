@@ -4,9 +4,20 @@ summary: "SOC homelab with a real SIEM/SOAR/DFIR stack (Elastic, Wazuh, TheHive,
 seoDescription: "SOC homelab with Elastic, Wazuh, TheHive and Velociraptor, plus a local AI triage agent measured against Atomic Red Team, with honest results."
 stack: ["Elastic Stack", "Wazuh", "TheHive", "Velociraptor", "Ollama", "Terraform"]
 role: "Detection Engineer / AI Security"
+status: "Laboratory"
+limitations:
+  - "Runs in a homelab, not in a monitored production network."
+  - "The best local model reached 50% on the evaluation suite."
+evidence:
+  - label: "Evaluation dataset"
+    url: "https://github.com/cd-aguilar/aigis-detect/blob/main/data/eval_dataset.json"
+  - label: "Evaluation script"
+    url: "https://github.com/cd-aguilar/aigis-detect/blob/main/scripts/run_evaluation.py"
+  - label: "Measured results"
+    url: "https://github.com/cd-aguilar/aigis-detect/blob/main/data/processed/eval_results_20260802-122436.csv"
 repo: "https://github.com/cd-aguilar/aigis-detect"
 featured: true
-order: 4
+order: 2
 ---
 
 **Problem.** Most "AI SOC agent" portfolio pieces run against synthetic or pre-labeled alerts. This project answers a harsher question: does the agent hold up against a real SIEM ingesting real attack telemetry, and can the result be verified independently of the agent's own claim?

@@ -5,36 +5,22 @@ revisadas, CI ejecuta análisis estático si corresponde.
 
 ## Estado de dependencias (npm audit)
 
-Estado al 2026-12-13, después de `npm audit fix` (sin `--force`): **0 altas o críticas,
-5 moderadas aceptadas.** `npm audit --audit-level=high` pasa, que es lo que exige el CI.
-Dependabot abre PRs semanales para npm y GitHub Actions.
-
-- **`ws` (alta, GHSA-37g9-w4hg-h9qr, DoS por respuestas pong sin límite): resuelta.** Venía por
-  `wrangler`, `miniflare` y `@cloudflare/vite-plugin` (herramientas de build/dev). `npm audit fix`
-  la subió a 8.23.1 actualizando esas herramientas dentro de sus rangos (wrangler 4.173,
-  `@cloudflare/vite-plugin` 1.72, y de paso Astro 7.5.1 y `@astrojs/cloudflare` 14.4.11).
-- **`css-what` 7.0.0 (5 moderadas: GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942,
-  GHSA-9j36-46c5-8qff): aceptadas.** La cadena es `astro` → `svgo` → `css-select` →
-  `css-what`, y se usa solo en el build para optimizar SVG. No llega al Worker ni al
-  navegador (verificado: nada de `svgo`/`css-what` en `dist/`), y en el build solo procesa SVG
-  propios del repo, no entrada de usuarios. El único "fix" que ofrece npm es
-  `npm audit fix --force`, que bajaría Astro a 5.x: peor que el riesgo. Revisar cuando `svgo`
-  publique una versión con `css-what` corregido.
-
-`package.json` tiene un `overrides` de `path-to-regexp` a 6.3.0. Se agregó por la versión con
-ReDoS que fijaba `@vercel/routing-utils` (ADR-0005); Vercel ya no está en el árbol y hoy el
-override aplica a la copia que trae `wrangler` (solo build/dev). Evaluar quitarlo verificando
-que `npm audit` siga limpio sin él.
+Al 2027-01-01: **0 vulnerabilidades.** `package.json` fuerza con `overrides` las versiones
+corregidas de `ws`, `domutils` y `css-what`, que llegan solo por herramientas de build
+(wrangler/miniflare y `astro` → `svgo`). Quitar cada override cuando esos paquetes las traigan.
+Lo mismo para `path-to-regexp` 6.3.0. El CI exige `npm audit --audit-level=high` y Dependabot abre
+PRs semanales.
 
 ## Superficie expuesta
 
 - Sitio prerenderizado. La única ruta on-demand es `POST /api/contact`.
-- `/api/contact` valida origen, `Content-Type`, longitudes y formato de email, tiene un
-  honeypot y **rate limiting de 5 envíos por minuto y por IP** (binding `CONTACT_RATE_LIMITER`,
-  Rate Limiting API de Workers), aplicado antes de tocar la base. Supera el límite → 429
-  con `Retry-After`. **Es aproximado**: frena ráfagas de una misma conexión, pero en la prueba
-  del 2026-12-29 en `workers.dev`, abriendo una conexión nueva por envío, pasaron 21 de 25.
-  Para un tope firme hace falta Turnstile o una regla de WAF en el dominio.
+- `/api/contact` exige `Origin` propio y `application/json`, lee como máximo 16 KB cortando la
+  lectura al superarlos, valida tipos, longitudes y email, tiene un honeypot y un límite de 5 envíos
+  por minuto e IP. Si falta el limitador, responde 503. El límite es aproximado por diseño del
+  proveedor: para un control más firme falta Turnstile.
+- Un cron diario borra los envíos con más de 12 meses (`src/worker.ts`).
+- Cada envío genera un aviso por correo sin datos del visitante. El destinatario está en el secret
+  `NOTIFY_TO`.
 - Los envíos se guardan en Cloudflare D1 por binding, sin claves (ADR-0008). El endpoint usa
   parámetros enlazados y no escribe datos del visitante en los logs.
 - **CSP aplicada (modo bloqueo) desde 2026-12-13.** La genera Astro (`security.csp` en
@@ -62,5 +48,6 @@ que `npm audit` siga limpio sin él.
 - Fuentes alojadas en el propio sitio (`@fontsource`): ningún request a Google Fonts.
 
 ## Reportar una vulnerabilidad
-Abrir un issue privado o contactar a cda.admin@aigis-cloud.com. No publicar detalles de
-explotación en issues públicos.
+Usar el reporte privado de GitHub (pestaña Security → Report a vulnerability) o escribir a
+cda.admin@aigis-cloud.com. Alcance y condiciones en https://www.aigis-cloud.com/security/.
+No abrir issues públicos.

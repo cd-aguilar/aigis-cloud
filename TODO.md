@@ -5,8 +5,8 @@
       audio; después ajustar el plazo en `/privacy`.
 - [ ] Revisar `/privacy` con un abogado antes de abrir la consultora (incluye si corresponde
       inscribir la base ante la AAIP).
+- [ ] Versión en español del sitio (`/es/`) y CV en español.
 - [ ] Sumar Turnstile a `/contact` (el rate limit del Worker es aproximado, ver SECURITY.md).
-- [ ] Avisar cuando llega un envío del formulario por Telegram: hoy solo queda en D1.
 - [ ] Después del cutover: borrar la clave de InsForge de `.dev.vars` y revocarla.
 - [ ] Mergear `feat/contact-d1` a `main` (incluye `chore/hosting-cloudflare`, PR #9).
 - [ ] Cutover de hosting a Cloudflare Workers (ADR-0007), en este orden:
@@ -16,8 +16,8 @@
   4. [x] Desplegar el Worker y apuntarle el dominio (2027-01-01).
   5. [x] Probar `/contact` de punta a punta (2027-01-01).
   6. [ ] Borrar el proyecto de Vercel y revocar sus tokens.
-- [ ] Revisar `css-what` (5 moderadas, vía `astro` → `svgo`) cuando `svgo` lo actualice, y si
-      el `overrides` de `path-to-regexp` sigue haciendo falta (ver SECURITY.md).
+- [ ] Quitar los `overrides` de `ws`, `domutils` y `css-what` cuando wrangler y svgo traigan las
+      versiones corregidas (ver SECURITY.md).
 - [ ] Revisar los install scripts bloqueados de `esbuild` y `workerd`
       (`npm install-scripts ls`). `npm run build` y `npm run preview` funcionan sin ellos
       (verificado el 2026-12-13); falta probar `npm run deploy`.
@@ -31,11 +31,6 @@
       agent-orchestrator-soc.
 - [ ] Reemplazar bio/copy genérico de las páginas con contenido definitivo
 - [ ] Autorizar conector de GitHub (OAuth) para sincronizar proyectos automáticamente
-- [ ] Digest diario de `contact_submissions` (fase 2 de ADR-0003) — falta: elegir servicio
-      de envío de email (candidato: Resend), y un Cron Trigger de Cloudflare Workers que junte los envíos con `digested_at is null`, mande el digest, y marque
-      `digested_at`. Sin esto, los envíos quedan guardados pero nadie los lee todavía.
-  - [ ] Borrado automático de `contact_submissions` con más de 12 meses (es lo que promete el
-        aviso de privacidad de `/contact`; mismo Cron Trigger del digest).
 - [ ] Agregar foto/logo propio (reemplazar favicon genérico en `public/`)
 - [ ] Primeros writeups de HTB en `src/content/blog`
 - [ ] Revisar copy de `/services` cuando arranque la consultora
