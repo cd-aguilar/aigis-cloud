@@ -1,15 +1,16 @@
 # TODO
 
 ## Pendiente
+- [ ] Agregar DMARC al dominio.
 - [ ] Sumar Turnstile a `/contact` (el rate limit del Worker es aproximado, ver SECURITY.md).
-- [ ] Avisar cuando llega un envío del formulario (email o Telegram): hoy solo queda en D1.
+- [ ] Avisar cuando llega un envío del formulario por Telegram: hoy solo queda en D1.
 - [ ] Después del cutover: borrar la clave de InsForge de `.dev.vars` y revocarla.
 - [ ] Mergear la rama `chore/hosting-cloudflare` a `main` (main sigue en el merge del PR #8)
       y pasar ADR-0007 de "Propuesta" a "Aceptada".
 - [ ] Cutover de hosting a Cloudflare Workers (ADR-0007), en este orden:
-  1. [ ] Agregar el dominio a Cloudflare e importar la zona actual de Hostinger (MX incluidos).
-  2. [ ] Cambiar los nameservers en Hostinger.
-  3. [ ] Verificar sitio y correo.
+  1. [x] Agregar el dominio a Cloudflare e importar la zona actual de Hostinger (MX incluidos).
+  2. [x] Cambiar los nameservers en Hostinger (2027-01-01).
+  3. [x] Verificar sitio y correo (2027-01-01; el correo pasó a Email Routing, solo recepción).
   4. [ ] Desplegar el Worker y apuntarle el dominio.
   5. [ ] Probar `/contact` de punta a punta.
   6. [ ] Borrar el proyecto de Vercel y revocar sus tokens.

@@ -1,86 +1,40 @@
 # aigis-cloud — Estado del proyecto
 
-> **Nota 2026-11-15:** las secciones sobre Cloudflare Workers / hosting dual de este documento quedaron
-> desactualizadas. Hosting único en Vercel: ver `docs/ADR/0005-single-hosting-vercel.md`.
+_Última actualización: 1 ene 2027. Verificado contra DNS, Cloudflare y los dos sitios._
 
-_Última actualización: 9 ago 2026_
+Resumen para arrancar cualquier sesión con contexto. El historial anterior (hosting dual,
+InsForge) está en git.
 
-Este documento resume el estado real de infraestructura, seguridad y repo para que cualquier sesión (Cowork, Claude Code, o vos) arranque con contexto completo sin tener que re-derivarlo. Subilo al knowledge del proyecto "Aigis-Cloud" en claude.ai para que quede disponible automáticamente.
+## Resumen
+El dominio ya usa el DNS de Cloudflare y el correo recibe. **La web pública sigue en Vercel y su
+formulario no funciona**: el código corregido ya corre en una copia en `workers.dev` y falta
+apuntarle el dominio.
 
-## Arquitectura de hosting (dual-host, intencional)
+| Pieza | Estado |
+|---|---|
+| DNS | Cloudflare desde el 2027-01-01 (registrador: Hostinger) |
+| Web pública (`www`) | Vercel, versión del 2026-11-15 |
+| Copia nueva | Worker `aigis-cloud`, `aigis-cloud.cdario-a.workers.dev` |
+| Formulario público | Roto: falta `INSFORGE_SERVICE_KEY` en Vercel e InsForge no responde (503) |
+| Formulario en la copia | Funciona, guarda en D1 (`aigis-contact`), probado el 2027-01-01 |
+| Correo | Email Routing: `dario@` y `cda.admin@` reciben. **Solo recepción, no envía** |
+| SPF / DKIM / DMARC | SPF y DKIM publicados; **DMARC falta** |
+| Túnel `SOC_agent` | Apagado en la PC; falta borrarlo en la cuenta vieja de Cloudflare |
 
-| Dominio | Hosting | Deploy |
-|---|---|---|
-| `aigis-cloud.com` (raíz) | **Cloudflare Workers** (proyecto `aigis-cloud`) | Automático vía Git integration, push a `main` en `cd-aguilar/aigis-cloud` |
-| `www.aigis-cloud.com` | **Vercel** (sin cambios) | Automático vía integración Vercel-GitHub existente |
+## Repo
+- Rama de trabajo: `feat/contact-d1`, 17 commits sobre `origin/main`, **sin subir a GitHub**
+  (incluye `fix/privacy-hardening`).
+- **No mergear a `main` mientras Vercel publique desde ahí**: el código solo funciona en Workers.
 
-Ambos se construyen desde el mismo repo/rama `main`, por eso muestran el mismo contenido. Es una arquitectura dual intencional, no un error — documentada en `PROJECT.md` y `ADR-0002` del repo.
-
-**Motivo del cambio a Cloudflare Workers en la raíz:** proteger el dominio con seguridad de nivel Cloudflare (ver abajo). Registrador: **Hostinger**. Nameservers: `nile.ns.cloudflare.com` / `rafe.ns.cloudflare.com`.
-
-## Seguridad Cloudflare (zona `aigis-cloud.com`) — todo activo
-
-- SSL/TLS: **Full (Strict)**
-- Always Use HTTPS: **ON**
-- HSTS: **ON** — max-age 6 meses, sin includeSubdomains ni preload (por ahora, a propósito — activar más adelante una vez confirmado que `www` también anda 100% bien en HTTPS)
-- Bot Fight Mode: **ON**
-- Cloudflare Managed Ruleset (WAF): **activo** (incluido en plan Free, "Always active")
-- Certificado SSL: cubre `aigis-cloud.com` y `*.aigis-cloud.com`, vence 2026-10-22 (auto-renovable)
-- Email (MX, SPF, DMARC, autoconfig/autodiscover de Hostinger): intacto, sin tocar
-
-**Pendiente opcional:** Turnstile en el formulario de contacto si existe uno.
-
-## Repo GitHub `cd-aguilar/aigis-cloud`
-
-- Rama activa: `main`, al día, build en verde.
-- PR #2 ("Add Cloudflare Workers configuration") — **mergeado**. Comitea `wrangler.jsonc` de forma permanente, evita regenerarlo en cada build.
-- PR #4 (fix `node:fs` en `resume.astro`) — **mergeado**. `src/pages/resume.astro` ya no importa `node:fs` directo; usa `src/generated/resume-status.ts`, generado por `scripts/check-resume.mjs` en el hook `prebuild` (proceso Node aparte, nunca pasa por el bundler de Vite/Cloudflare).
-- Ramas remotas obsoletas: borradas (`redesign/visual-refresh`, `redesign/ops-console-style`, `fix/cloudflare-fs-bundle`, `cloudflare/workers-autoconfig`).
-- Documentación al día: `PROJECT.md` (arquitectura dual-host), `ADR-0002`, `SECURITY.md`, `TODO.md`.
-- **Pendiente de commit/push (9 ago 2026, sigue sin resolver):** este `STATUS.md`,
-  `TODO.md` y `public/resume.pdf` v3 (regenerado con reportlab, 4KB vs. 52KB del v2 — es
-  el tamaño esperado, no está corrupto: se verificó extrayendo el texto del PDF). Segundo
-  intento de Cowork, mismo bloqueo que el 2 ago: `.git/index.lock` quedó huérfano en el
-  mount y Cowork no tiene permiso para borrarlo (`Operation not permitted` al hacer
-  `unlink`/`rm`), así que ningún comando `git` corre en la carpeta conectada. Arreglo manual
-  (en una terminal con acceso real al filesystem, no vía Cowork):
-  1. Borrar `C:\Users\dario\vaults\portfolio\aigis-cloud\.git\index.lock`
-  2. `git add STATUS.md TODO.md public/resume.pdf && git commit -m "docs: update project status, LinkedIn/CV alignment" && git push`
-  - **No incluir en ese commit:** los ~224 archivos bajo `.claude/skills/impeccable/` y
-    `.github/skills/impeccable/` que aparecen "modified" — es ruido de normalización de
-    line endings del mount de Cowork (mismo número de líneas insertadas/borradas), no
-    cambios reales; conviene `git checkout -- .claude/skills .github/skills` para
-    descartarlos antes de commitear. Tampoco `testfile.txt` (untracked, contenido "test",
-    parece un archivo de prueba suelto — borrar si no tiene uso).
-
-### Riesgo aceptado y documentado (`SECURITY.md`)
-
-11 vulnerabilidades npm (7 high) en `@astrojs/cloudflare@11` → dependencias transitivas (`esbuild`, `sharp`, `undici`, `vite`, `wrangler`, `ws`, `astro@4.16`).
-
-- Son mayormente vulnerabilidades de **tooling de build/dev**, no llegan al sitio estático desplegado.
-- Las CVEs reales de `astro` (XSS/SSRF en server islands, middleware, `/_image`) no aplican: el sitio no usa esas features.
-- Fix real requiere `@astrojs/cloudflare@14.x` → `astro@^7.0.0`, salto de 3 versiones mayores con breaking changes reales.
-- **Decisión:** aceptar por ahora, migración a Astro 7 anotada en `TODO.md` como trabajo futuro, no urgente.
-
-## Formulario de contacto (InsForge) — estado 1 ago 2026
-
-- **Live en producción, deployado y confirmado.** Commit `4c41a0a` pusheado a `main`, build
-  `success` en Cloudflare Workers Builds, y `POST https://aigis-cloud.com/api/contact`
-  responde con la validación real del código nuevo (confirma que el fix de ruta ya está
-  desplegado, no el código viejo). Código completo: `/contact` + `src/pages/api/contact.ts`
-  (única ruta SSR del sitio, ver `docs/ADR/0003-insforge-contact-form.md`). Tabla
-  `contact_submissions` creada en InsForge, `INSFORGE_SERVICE_KEY` cargado como Secret en el
-  Worker de Cloudflare (`wrangler secret put`, cuenta `cda.admin@aigis-cloud.com`) y en
-  `.dev.vars` local.
-- **Probado end-to-end**, dos veces: automatizado (`POST /api/contact` → `200 {"ok":true}`
-  contra InsForge real) y manual en el browser (`npm run preview` en `http://127.0.0.1:8787`,
-  confirmado por Dario). Se detectó y corrigió un bug en el proceso: la ruta de InsForge usada
-  en el código no existía (`/api/db/{table}` → 404); la correcta es
-  `/api/database/records/{table}`.
-- Se encontró y borró un secret mal nombrado en Cloudflare (`INSFORGE_SERVICE_KE`, sin la Y
-  final) de un intento manual anterior.
-- Digest diario de envíos (fase 2 del ADR-0003) sigue sin implementar — único pendiente real
-  del formulario.
+## Próximos pasos, en orden
+1. Agregar DMARC.
+2. Turnstile en `/contact`.
+3. Aviso por Telegram de cada envío (hoy quedan en D1 sin avisar).
+4. Probar en la copia y apuntar el dominio al Worker (cutover, ADR-0007).
+5. Subir la rama, mergear a `main` y borrar el proyecto de Vercel.
+6. Entrar a la cuenta vieja de Cloudflare y borrar el túnel.
+7. Proveedor de correo para enviar como `dario@`. Antes de contratarlo, DMARC en `p=none`.
+8. DNSSEC y CAA, después del cutover.
 
 ## Gestión de secrets — migración a Infisical
 
@@ -125,10 +79,3 @@ Ambos se construyen desde el mismo repo/rama `main`, por eso muestran el mismo c
   Archivo regenerado con reportlab manteniendo el diseño original (mismo layout, tipografía
   y color navy). El "About me" del CV mantiene años de experiencia y menciones técnicas a
   propósito — es lo esperado en un currículum, a diferencia del About de LinkedIn.
-
-## Próximos pasos sugeridos (no urgentes)
-
-1. Migración Astro 4→7 (cuando haya tiempo dedicado, no mezclar con otros cambios).
-2. Evaluar si conviene mover también `www.aigis-cloud.com` a Cloudflare (hoy sigue en Vercel) para tener un solo pipeline de deploy, o dejarlo dual a propósito como redundancia.
-3. SEO: schema.org (`Person`, `Organization`, `Article` en blog), `sitemap.xml`/`robots.txt`, considerar `llms.txt`.
-4. Activar `includeSubdomains` en HSTS una vez confirmado que todos los subdominios sirven bien por HTTPS.
