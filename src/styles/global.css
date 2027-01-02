@@ -57,6 +57,8 @@
 }
 
 @utility markdown-body {
+  /* Códigos y URLs largos no desbordan en pantallas chicas. */
+  overflow-wrap: anywhere;
   @apply max-w-[70ch] text-slate-300;
   & p {
     @apply mb-5 leading-relaxed;

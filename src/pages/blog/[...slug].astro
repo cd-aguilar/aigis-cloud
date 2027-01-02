@@ -13,10 +13,24 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<Base title={post.data.title} description={post.data.summary}>
+<Base title={post.data.title} description={post.data.summary}
+  ogType="article"
+  publishedTime={post.data.date}
+  jsonLd={{
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: post.data.summary,
+    datePublished: post.data.date.toISOString(),
+    url: new URL(`/blog/${post.id}/`, Astro.site).href,
+    image: new URL('/og.png', Astro.site).href,
+    keywords: post.data.tags.join(', '),
+    inLanguage: 'en',
+    author: { '@type': 'Person', '@id': 'https://www.aigis-cloud.com/#person', name: 'César Darío Aguilar', url: 'https://www.aigis-cloud.com/' },
+  }}
+>
   <article class="mx-auto max-w-3xl px-6 py-16">
-    <a href="/blog" class="text-sm text-accent hover:underline">← Blog</a>
-    <p class="mono mt-4 text-xs text-slate-500">{post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    <a href="/blog/" class="text-sm text-accent hover:underline">← Blog</a>
+    <p class="mono mt-4 text-xs text-slate-400">{post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
     <h1 class="mt-2 text-3xl font-bold text-white md:text-4xl">{post.data.title}</h1>
     <div class="markdown-body mt-8">
       <Content />

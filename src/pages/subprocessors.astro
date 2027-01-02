@@ -1,0 +1,30 @@
+---
+// Mantener en línea con /privacy: todo proveedor nuevo que reciba datos se agrega acá en el mismo cambio.
+import Base from '../layouts/Base.astro';
+const providers = [
+  { name: 'Cloudflare', purpose: 'Hosting, contact form database, email forwarding and security', data: 'Form messages, email, IP address and technical data', where: 'United States and global network', when: 'Every visit' },
+  { name: 'Google (Gmail)', purpose: 'Inbox for messages sent to this domain', data: 'Email you send', where: 'Global', when: 'If you write by email' },
+  { name: 'ElevenLabs', purpose: 'AI assistant', data: 'Voice, text, IP address and technical data', where: 'United States, and other regions for performance', when: 'Only if you open the assistant' },
+  { name: 'unpkg and GitHub', purpose: 'Files and picture of the assistant', data: 'IP address and technical data', where: 'Global', when: 'Only if you open the assistant' },
+];
+---
+<Base title="Subprocessors" description="Companies that process data for aigis-cloud.com: what each one receives, why, where, and when.">
+  <section class="mx-auto max-w-3xl px-6 py-16">
+    <p class="kicker">~/subprocessors</p>
+    <h1 class="mt-2 text-3xl font-bold text-white md:text-4xl">Subprocessors</h1>
+    <p class="mt-3 text-slate-400">Last reviewed: January 1, 2027. These companies process data for this site. See <a href="/privacy/" class="text-accent underline">Privacy</a> for how long it is kept and your rights.</p>
+    <div class="mt-10 space-y-4">
+      {providers.map((p) => (
+        <div class="card">
+          <h2 class="text-lg font-semibold text-white">{p.name}</h2>
+          <dl class="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[6rem_1fr]">
+            <dt class="text-slate-400">Purpose</dt><dd class="text-slate-300">{p.purpose}</dd>
+            <dt class="text-slate-400">Data</dt><dd class="text-slate-300">{p.data}</dd>
+            <dt class="text-slate-400">Where</dt><dd class="text-slate-300">{p.where}</dd>
+            <dt class="text-slate-400">When</dt><dd class="text-slate-300">{p.when}</dd>
+          </dl>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

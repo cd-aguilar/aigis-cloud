@@ -12,7 +12,32 @@ const focus = [
   { title: 'Cloud Infrastructure', detail: 'AWS, GCP, Terraform, Docker, CI/CD — the operational backbone every AI system needs in production.' },
 ];
 ---
-<Base title="AI Engineer">
+<Base
+  title="AI Engineer"
+  fullTitle="César Darío Aguilar · AI Engineer focused on AI Security"
+  description="AI Engineer focused on AI Security: secure, evidence-driven agents and RAG systems. 4 years in AI engineering, 11+ years in regulated nuclear medicine. Open to remote roles."
+  jsonLd={{
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': 'https://www.aigis-cloud.com/#website',
+        url: 'https://www.aigis-cloud.com/',
+        name: 'aigis-cloud',
+        inLanguage: 'en',
+        publisher: { '@id': 'https://www.aigis-cloud.com/#person' },
+      },
+      {
+        '@type': 'Person',
+        '@id': 'https://www.aigis-cloud.com/#person',
+        name: 'César Darío Aguilar',
+        url: 'https://www.aigis-cloud.com/',
+        jobTitle: 'AI Engineer',
+        knowsAbout: ['AI Security', 'LLM agents', 'Retrieval-augmented generation', 'Detection engineering', 'Cloud security'],
+        sameAs: ['https://github.com/cd-aguilar', 'https://www.linkedin.com/in/cesar-dario-aguilar-ai/'],
+      },
+    ],
+  }}
+>
   <section class="relative overflow-hidden pb-20 pt-20 md:pt-28">
     <div class="relative mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-[1.2fr_1fr] md:items-center">
       <div class="reveal">
@@ -21,21 +46,21 @@ const focus = [
           Open to remote AI Engineering roles
         </span>
         <h1 class="mt-5 max-w-2xl text-4xl font-extrabold leading-tight text-white md:text-6xl">
-          <span class="gradient-text">AI Engineer</span> for secure, evidence-driven systems
+          <span class="gradient-text">AI Engineer</span> focused on AI Security
         </h1>
         <p class="mt-6 max-w-xl text-lg text-slate-300">
-          I build and ship AI agents and applications that are observable, policy-controlled, and
-          provably correct — not just prompted and hoped for. Before this: 11+ years operating
-          safety-critical systems in regulated nuclear medicine. Security isn't a specialty I bolt
+          I build secure, evidence-driven systems: AI agents and applications that are observable, policy-controlled, and
+          verifiable — not just prompted and hoped for. 4 years in AI engineering, alongside
+          11+ years in safety-critical roles in regulated nuclear medicine. Security isn't a specialty I bolt
           on afterward; it's how I was trained to build things that can't fail quietly.
         </p>
         <div class="mt-8 flex flex-wrap gap-4">
-          <a href="/portfolio" class="btn-primary">View portfolio</a>
-          <a href="/resume" class="btn-secondary">View resume</a>
+          <a href="/portfolio/" class="btn-primary">View portfolio</a>
+          <a href="/resume/" class="btn-secondary">View resume</a>
         </div>
       </div>
       <div class="reveal overflow-hidden rounded-lg border border-white/10 bg-white/3">
-        <div class="mono flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5 text-xs text-slate-500">
+        <div class="mono flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5 text-xs text-slate-400">
           <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
           <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
           <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
@@ -45,7 +70,7 @@ const focus = [
           <p><span class="text-accent">$</span> whoami</p>
           <p class="text-slate-300">&gt; César Darío Aguilar</p>
           <p><span class="text-accent">$</span> role</p>
-          <p class="text-accent2">&gt; AI Engineer</p>
+          <p class="text-accent2">&gt; AI Engineer, AI Security</p>
           <p><span class="text-accent">$</span> stack</p>
           <p class="text-slate-400">&gt; RAG · LangChain · Bedrock · Policy Engines</p>
           <p><span class="text-accent">$</span> status</p>
@@ -72,17 +97,17 @@ const focus = [
         <p class="kicker">Selected work</p>
         <h2 class="mt-2 text-2xl font-bold text-white">Featured projects</h2>
       </div>
-      <a href="/portfolio" class="text-sm text-accent hover:underline">View all →</a>
+      <a href="/portfolio/" class="text-sm text-accent hover:underline">View all →</a>
     </div>
     <div class="grid gap-6 md:grid-cols-3">
       {projects.map((p, i) => (
         <a
-          href={`/portfolio/${p.id}`}
+          href={`/portfolio/${p.id}/`}
           class:list={['group card reveal', { 'card-featured': i === 0 }]}
         >
           <h3 class="font-semibold text-white group-hover:text-accent">{p.data.title}</h3>
           <p class="mt-2 text-sm text-slate-400">{p.data.summary}</p>
-          <p class="mono mt-4 text-xs text-slate-500">{p.data.stack.join(' · ')}</p>
+          <p class="mono mt-4 text-xs text-slate-400">{p.data.stack.join(' · ')}</p>
         </a>
       ))}
     </div>

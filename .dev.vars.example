@@ -1,0 +1,2 @@
+# Hoy no hay variables requeridas: el formulario de contacto usa el binding de D1
+# `CONTACT_DB` (wrangler.jsonc), que no necesita claves. Ver docs/ADR/0008-contact-form-d1.md.

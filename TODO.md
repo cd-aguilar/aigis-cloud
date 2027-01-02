@@ -1,24 +1,36 @@
 # TODO
 
 ## Pendiente
-- [ ] Post-merge de ADR-0005: cargar `INSFORGE_BASE_URL` / `INSFORGE_SERVICE_KEY` en Vercel,
-      fijar Node 22 en el proyecto, desconectar Cloudflare Workers Builds y borrar el Worker.
-- [ ] Revisar visualmente el preview de Tailwind 4 (ADR-0006) y mergear si no hay regresiones.
-- [ ] Rate limit en Vercel Firewall para `/api/contact` y clave de InsForge solo-INSERT.
-- [ ] Pasar la CSP de `Report-Only` a enforce (ver SECURITY.md).
+- [ ] ElevenLabs: reducir la retención del agente (por defecto 2 años) y desactivar la grabación de
+      audio; después ajustar el plazo en `/privacy`.
+- [ ] Revisar `/privacy` con un abogado antes de abrir la consultora (incluye si corresponde
+      inscribir la base ante la AAIP).
+- [ ] Versión en español del sitio (`/es/`) y CV en español.
+- [ ] Sumar Turnstile a `/contact` (el rate limit del Worker es aproximado, ver SECURITY.md).
+- [ ] Después del cutover: borrar la clave de InsForge de `.dev.vars` y revocarla.
+- [ ] Mergear `feat/contact-d1` a `main` (incluye `chore/hosting-cloudflare`, PR #9).
+- [ ] Cutover de hosting a Cloudflare Workers (ADR-0007), en este orden:
+  1. [x] Agregar el dominio a Cloudflare e importar la zona actual de Hostinger (MX incluidos).
+  2. [x] Cambiar los nameservers en Hostinger (2027-01-01).
+  3. [x] Verificar sitio y correo (2027-01-01; el correo pasó a Email Routing, solo recepción).
+  4. [x] Desplegar el Worker y apuntarle el dominio (2027-01-01).
+  5. [x] Probar `/contact` de punta a punta (2027-01-01).
+  6. [ ] Borrar el proyecto de Vercel y revocar sus tokens.
+- [ ] Quitar los `overrides` de `ws`, `domutils` y `css-what` cuando wrangler y svgo traigan las
+      versiones corregidas (ver SECURITY.md).
+- [ ] Revisar los install scripts bloqueados de `esbuild` y `workerd`
+      (`npm install-scripts ls`). `npm run build` y `npm run preview` funcionan sin ellos
+      (verificado el 2026-12-13); falta probar `npm run deploy`.
+- [ ] Actualizar PROJECT.md: la nota del 2026-11-15 y la sección de hosting dual todavía
+      hablan de Vercel.
 - [ ] Si se repone la demo de agent-orchestrator-soc, hostearla fuera de la notebook (no
       volver al Cloudflare Tunnel contra localhost) y recién ahí reponer el campo `demo`.
 - [ ] Case study de `blue-team-detection-lab` — el repo en GitHub está vacío (sin README,
       sin código), así que no se pudo escribir un case study grounded como el de los otros
       tres. Falta cargar contenido real al repo, o pasarme el material como con
       agent-orchestrator-soc.
-- [ ] Unificar `cdario.a@gmail.com` → `cda.admin@aigis-cloud.com` en README.md/SECURITY.md
-      si corresponde (quedó pendiente de confirmar)
 - [ ] Reemplazar bio/copy genérico de las páginas con contenido definitivo
 - [ ] Autorizar conector de GitHub (OAuth) para sincronizar proyectos automáticamente
-- [ ] Digest diario de `contact_submissions` (fase 2 de ADR-0003) — falta: elegir servicio
-      de envío de email (candidato: Resend), y un Vercel Cron que junte los envíos con `digested_at is null`, mande el digest, y marque
-      `digested_at`. Sin esto, los envíos quedan guardados pero nadie los lee todavía.
 - [ ] Agregar foto/logo propio (reemplazar favicon genérico en `public/`)
 - [ ] Primeros writeups de HTB en `src/content/blog`
 - [ ] Revisar copy de `/services` cuando arranque la consultora
@@ -27,6 +39,20 @@
 - [ ]
 
 ## Finalizado
+- [x] `npm audit --audit-level=high` vuelve a pasar (2026-12-13): `npm audit fix` resolvió las 4
+      altas de `ws`; quedan 5 moderadas de `css-what` (solo build), aceptadas en SECURITY.md.
+- [x] Endurecimiento de privacidad y seguridad (2026-12-13, rama `fix/privacy-hardening`):
+      fuentes alojadas en el sitio (`@fontsource`, sin Google Fonts), widget de ElevenLabs
+      cargado solo al hacer clic, CSP nativa de Astro con hashes y aplicada en modo bloqueo
+      (`script-src` sin `'unsafe-inline'` y limitado a la ruta exacta del widget en unpkg), y
+      aviso de privacidad con retención de 12 meses en `/contact`.
+- [x] Pasar la CSP de `Report-Only` a enforce (2026-12-13, ver SECURITY.md).
+- [x] `package-lock.json` sincronizado con `npm install` y commiteado (2026-12-13): `npm ci`
+      fallaba por el lockfile desactualizado tras Tailwind 4.
+- [x] Tailwind CSS 3 → 4 (ADR-0006), mergeado en PR #8.
+- [x] Build local verificado el 2026-12-13 (14 páginas, sin errores).
+- [x] Rate limiting de `/api/contact` en el Worker: binding `CONTACT_RATE_LIMITER`, 5 envíos
+      por minuto y por IP (ADR-0007).
 - [x] Retiradas del sitio las páginas "AI Lab" y "Blue Team Lab" (`/ai-lab`, `/blue-team-lab`)
       — eran contenido genérico/placeholder sin writeups reales, y no encajaban con el
       reposicionamiento a "AI & Cloud Security Engineer". Se borraron ambas páginas, sus
@@ -57,16 +83,10 @@
       el contenido se renderizaba sin estilo.
 - [x] CV real subido a `public/resume.pdf` (v2, 2026-07-24) — la página `/resume` ya
       detecta el archivo en build y muestra el botón de descarga real
-- [x] CV alineado con LinkedIn (v3, 2026-08-02): corregido título de rol a "Radiation
-      Safety Officer" y organización a "Nuclear Medicine and Radioterapy Center" para que
-      coincida exactamente con el perfil actualizado
-- [x] Perfil de LinkedIn actualizado (2026-08-02): About reescrito (sin stack/años), Top
-      skills +FastAPI, servicio "Custom Software Development" agregado y publicado, fecha
-      de fin de "Radiation Safety Officer" corregida a ene 2023 (ya no se superpone con el
-      rol actual)
 - [x] Email de contacto unificado a `cda.admin@aigis-cloud.com` en `/contact` (coincide
-      con el CV; README.md/SECURITY.md siguen con `cdario.a@gmail.com`, sin tocar por
-      ahora — avisar si también hay que unificarlos)
+      con el CV).
+- [x] Correo personal fuera del repo público (2026-12-13): README.md y SECURITY.md pasan a
+      `cda.admin@aigis-cloud.com`; ya no queda ninguna aparición del Gmail en los archivos.
 - [x] Template de proyecto instalado (.claude/, CI, docs de contexto)
 - [x] Stack elegido: Astro + Tailwind CSS, estático
 - [x] Scaffold del sitio (9 páginas) con content collections para proyectos y blog

@@ -1,11 +1,22 @@
 ---
 title: "rag-api-cloud"
-summary: "Production RAG deployment on AWS (ECS Fargate + Bedrock, VPC/ALB, Terraform, GitHub Actions OIDC) that answers the question a Cloud/DevOps interviewer actually asks: what does it take to run this as a real, internet-facing service, not a notebook demo."
+summary: "On-demand RAG deployment on AWS (ECS Fargate + Bedrock, VPC/ALB, Terraform, GitHub Actions OIDC) that answers the question a Cloud/DevOps interviewer actually asks: what does it take to run this as a real, internet-facing service, not a notebook demo."
+seoDescription: "RAG API on AWS with ECS Fargate, Bedrock, Terraform and GitHub Actions OIDC, deployable on demand and torn down after each demo."
 stack: ["FastAPI", "AWS Bedrock", "Terraform", "Docker", "GitHub Actions"]
 role: "AI Engineer / Cloud"
+status: "Proof of Concept"
+limitations:
+  - "Deployed on demand for demos and torn down afterwards. It is not a live service."
+  - "Retrieval quality has no formal evaluation yet."
+  - "The deploy role still needs to be reduced to least privilege."
+evidence:
+  - label: "Deploy workflow"
+    url: "https://github.com/cd-aguilar/rag-api-cloud/blob/main/.github/workflows/deploy.yml"
+  - label: "Teardown workflow"
+    url: "https://github.com/cd-aguilar/rag-api-cloud/blob/main/.github/workflows/teardown.yml"
 repo: "https://github.com/cd-aguilar/rag-api-cloud"
 featured: true
-order: 5
+order: 4
 ---
 
 **Problem.** `local-rag-second-brain` proves the RAG pattern works. The question this project answers is what most AI/Cloud Engineer interviews actually probe for: what does it take to run that as a real, internet-facing service — with infrastructure as code, no long-lived credentials, and a repeatable deploy — instead of a notebook demo.

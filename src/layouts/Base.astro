@@ -1,16 +1,44 @@
 ---
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import AiAssistant from '../components/AiAssistant.astro';
+// Self-hosted fonts (latin subset only): no request to Google on page load.
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/inter/latin-800.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description?: string;
+  // Título completo, sin el sufijo del sitio (lo usa el inicio).
+  fullTitle?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  publishedTime?: Date;
+  // Datos estructurados (schema.org) propios de la página.
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
 }
 const {
   title,
-  description = 'César Darío Aguilar — AI & Cloud Security Engineer specializing in Detection Engineering and Security Automation. Portfolio, labs, and technical blog.',
+  description = 'César Darío Aguilar, AI Engineer focused on AI Security. Portfolio and technical blog.',
+  fullTitle,
+  ogType = 'website',
+  publishedTime,
+  jsonLd,
+  noindex = false,
 } = Astro.props;
+
+const pageTitle = fullTitle ?? `${title} · aigis-cloud`;
+// El Worker sirve las páginas con barra final y redirige el resto: la canónica la lleva siempre.
+const canonical = new URL(Astro.url.pathname.replace(/(index)?(\.html)?\/?$/, '/'), Astro.site).href;
+const ogImage = new URL('/og.png', Astro.site).href;
+// `<` escapado para que ningún texto pueda cerrar la etiqueta <script>.
+const jsonLdText = jsonLd && JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en">
@@ -20,13 +48,23 @@ const {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b1120" />
-    <title>{title} · aigis-cloud</title>
-    <meta property="og:title" content={`${title} · aigis-cloud`} />
+    <meta name="author" content="César Darío Aguilar" />
+    <title>{pageTitle}</title>
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="aigis-cloud" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="César Darío Aguilar, AI Engineer focused on AI Security" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLdText && <script is:inline type="application/ld+json" set:html={jsonLdText} />}
     <style>
       body { font-family: 'Inter', system-ui, sans-serif; }
       code, .mono { font-family: 'JetBrains Mono', monospace; }
@@ -37,25 +75,9 @@ const {
     <main>
       <slot />
     </main>
+    <!-- AI portfolio avatar (ElevenLabs Conversational AI), loaded only on click -->
+    <AiAssistant />
     <Footer />
-
-    <!-- AI portfolio avatar (ElevenLabs Conversational AI) -->
-    <elevenlabs-convai
-      agent-id="agent_7101kybcxmefe3d935w7c5e905b1"
-      avatar-image-url="https://avatars.githubusercontent.com/u/111643900?v=4"
-      action-text="Ask my AI about my work"
-      start-call-text="Start conversation"
-      end-call-text="End conversation"
-      variant="compact"
-    ></elevenlabs-convai>
-    <!-- Versión fijada + SRI: al actualizar, recalcular el hash (ver SECURITY.md). -->
-    <script
-      src="https://unpkg.com/@elevenlabs/convai-widget-embed@0.26.0/dist/index.js"
-      integrity="sha384-SZWFXwOYRx3DtS4HbaWJ4a0LmzpJAaFe88e91ttsjTo+pCR5In7PSFDWHIz4gszm"
-      crossorigin="anonymous"
-      async
-      type="text/javascript"
-    ></script>
     <script>
       const observer = new IntersectionObserver(
         (entries) => {

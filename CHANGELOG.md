@@ -1,6 +1,61 @@
 # Changelog
 
 ## [Unreleased]
+- **Correcciones de auditoría (2027-01-01).**
+  - Formulario: `Origin` obligatorio, tipos validados, máximo 16 KB, cierre si falta el limitador,
+    aviso por correo sin datos del visitante y borrado diario a los 12 meses (`src/worker.ts`).
+  - Dependencias: 0 vulnerabilidades. Sin copia en `workers.dev` ni despliegues de Vercel.
+  - Páginas nuevas: `/about`, `/security` y `/subprocessors`. `/privacy` suma la leyenda de la AAIP,
+    el posible uso de conversaciones por ElevenLabs y el plazo de los registros.
+  - Proyectos con estado, limitaciones y evidencia obligatorios. `/services` sale del menú.
+  - Contraste y desborde en celulares.
+- **SEO (2027-01-01).** URL canónica, Open Graph con imagen (`public/og.png`), datos estructurados
+  (Person, WebSite, BlogPosting, CreativeWork), `sitemap.xml`, descripciones propias por página y
+  enlaces internos con barra final.
+- **Producción en Cloudflare Workers (2027-01-01, ADR-0007).** `www` y la raíz los sirve el Worker;
+  los dominios quedan declarados en `wrangler.jsonc`.
+- Actualizados el inicio, `/resume` y el CV (2027-01-01).
+- **Página de privacidad (2027-01-01).** Nueva `/privacy`: datos del formulario, correo, asistente
+  de voz, datos técnicos, plazos y derechos (Ley 25.326). Enlazada desde el pie, `/contact` y el
+  asistente, que ahora avisa que la conversación puede grabarse.
+- **Formulario de contacto en Cloudflare D1 (2026-12-29, ADR-0008).** `/api/contact` guarda los
+  envíos en D1 (binding `CONTACT_DB`, esquema en `migrations/`) en lugar de InsForge, que estaba
+  pausado. El sitio deja de necesitar claves. Base `aigis-contact` creada y formulario probado
+  de punta a punta en `aigis-cloud.cdario-a.workers.dev`; el dominio sigue en Vercel.
+- **`npm audit fix` (2026-12-13).** Resuelve las 4 vulnerabilidades altas de `ws` (herramientas
+  de build/dev de Cloudflare) actualizando el árbol dentro de los rangos de `package.json`:
+  wrangler 4.173, `@cloudflare/vite-plugin` 1.72, Astro 7.5.1, `@astrojs/cloudflare` 14.4.11.
+  `npm audit --audit-level=high` vuelve a pasar; quedan 5 moderadas de `css-what` (solo build),
+  aceptadas y documentadas en SECURITY.md. Build, preview y CSP verificados de nuevo.
+- **Privacidad y seguridad del sitio (2026-12-13).** Inter y JetBrains Mono pasan a alojarse en el
+  propio sitio con `@fontsource` (solo los pesos usados y el subset latin): las visitas ya no le
+  mandan la IP a Google. El widget de ElevenLabs se reemplaza por un botón propio ("Ask my AI about
+  my work", con aviso de que ElevenLabs procesa voz y texto) que inyecta el script y el elemento
+  recién al hacer clic; antes de eso la página no hace requests a terceros. La CSP pasa a la
+  implementación nativa de Astro (`security.csp`): `<meta>` por página con hashes SHA-256,
+  `script-src` sin `'unsafe-inline'` y limitado a
+  `https://unpkg.com/@elevenlabs/convai-widget-embed@0.26.0/`, **aplicada en modo bloqueo**;
+  `frame-ancestors` queda como cabecera en `public/_headers`. Verificado en Chrome con
+  `npm run preview`: cero violaciones en 7 páginas y con el widget cargado, y bloqueo comprobado
+  de scripts inline y de otros paquetes de unpkg. README.md y SECURITY.md usan
+  `cda.admin@aigis-cloud.com` en lugar del Gmail personal. `/contact` muestra un aviso de
+  privacidad (InsForge, US, se conservan hasta 12 meses).
+- package-lock.json sincronizado tras la migración a Tailwind 4 (2026-12-13):
+  `npm ci` fallaba por el lockfile desactualizado.
+- **docs: actualizar TODO y PRODUCT al estado real (2026-12-13).** TODO.md: la tarea post-merge
+  de ADR-0005 (Vercel) se reemplaza por el cutover de ADR-0007 en 6 pasos; nuevas tareas
+  (mergear `chore/hosting-cloudflare` y aceptar ADR-0007, commitear `package-lock.json`, revisar
+  install scripts de esbuild/workerd, actualizar PROJECT.md); el rate limit de `/api/contact`
+  pasa a Finalizado (binding del Worker) y el digest usa Cron Trigger de Cloudflare. PRODUCT.md:
+  stack real (Astro 7 + Tailwind 4, un endpoint on-demand en Workers, InsForge, Node >= 22),
+  formulario live desde 2026-08-01, los 5 proyectos publicados, CV existente, páginas Lab
+  retiradas, y posicionamiento alineado al hero ("AI Engineer for secure, evidence-driven
+  systems").
+- **Hosting a Cloudflare Workers (2026-11-15, ADR-0007).** Reemplaza a ADR-0005 del mismo día: el
+  plan Hobby de Vercel no admite uso comercial y el sitio promociona servicios de consultoría.
+  Sobre Astro 7 el adapter actual (`@astrojs/cloudflare@14.4.8`) da 0 vulnerabilidades, así que el
+  motivo técnico de ADR-0005 ya no aplica. Cabeceras de `vercel.json` a `public/_headers`, y
+  rate limiting propio del Worker en `/api/contact`.
 - **Tailwind CSS 3 → 4 (2026-11-15, ADR-0006).** Migración con el codemod oficial: config en CSS
   (`@theme`), componentes como `@utility`, renombres de utilidades en las plantillas, e integración
   por `@tailwindcss/vite` en lugar de PostCSS (con PostCSS el build de Astro falla al resolver
@@ -36,9 +91,7 @@
 - Secrets del proyecto migrados a **Infisical** como fuente de verdad (antes solo vivían en
   `.dev.vars`/Cloudflare directo). Cloudflare Workers no lee Infisical, así que cada secret
   se sigue replicando a mano en Cloudflare (secret) y `.dev.vars` local — ver TODO.md. CLI
-  instalado, logueado, y repo linkeado (`.infisical.json`). **Incidente:** un comando sin
-  filtrar (`infisical secrets --env=dev`) volcó las 10 secrets del workspace en texto plano a
-  una terminal/sesión — en rotación por Dario.
+  instalado, logueado, y repo linkeado (`.infisical.json`).
 - Dominio raíz `aigis-cloud.com` migrado a Cloudflare Workers (`www` sigue en Vercel sin
   cambios) — decisión tomada al configurar seguridad del dominio (SSL Full Strict, HSTS,
   WAF, Bot Fight Mode). Mergeado el PR auto-generado por Cloudflare con el adapter

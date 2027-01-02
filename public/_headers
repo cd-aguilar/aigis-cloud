@@ -1,0 +1,16 @@
+# Cabeceras de seguridad servidas por Cloudflare Workers Static Assets.
+# Equivalente al vercel.json que existió mientras el sitio estuvo en Vercel (ADR-0005).
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), payment=(), usb=(), microphone=(self)
+  Cross-Origin-Opener-Policy: same-origin
+  # The full document policy (script-src with hashes, no 'unsafe-inline') is emitted by Astro
+  # as a <meta> tag in each page: see security.csp in astro.config.mjs. A <meta> policy cannot
+  # set frame-ancestors, so that one directive is sent as a header.
+  Content-Security-Policy: frame-ancestors 'none'
+
+/api/*
+  Cache-Control: no-store

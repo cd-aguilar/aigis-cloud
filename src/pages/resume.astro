@@ -2,11 +2,11 @@
 import Base from '../layouts/Base.astro';
 import { resumeExists } from '../generated/resume-status';
 ---
-<Base title="Resume" description="César Darío Aguilar's resume — AI Engineer / Blue Team.">
+<Base title="Resume" description="Resume of César Darío Aguilar, AI Engineer: 4 years in AI engineering and 11+ years in regulated nuclear medicine. Download the PDF.">
   <section class="mx-auto max-w-3xl px-6 py-16">
     <p class="kicker">~/resume</p>
     <h1 class="mt-2 text-3xl font-bold text-white md:text-4xl">Resume</h1>
-    <p class="mt-3 text-slate-400">AI Engineer building secure, evidence-driven systems — 11+ years operating safety-critical systems in regulated nuclear medicine before this.</p>
+    <p class="mt-3 text-slate-400">AI Engineer building secure, evidence-driven systems — 4 years in AI engineering, alongside 11+ years in safety-critical roles in regulated nuclear medicine.</p>
     <div class="mt-8 flex flex-wrap items-center gap-4">
       {resumeExists ? (
         <a href="/resume.pdf" class="btn-primary">Download PDF</a>
